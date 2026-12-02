@@ -25,7 +25,7 @@ export function signAccessToken(user) {
 
 /**
  * Verifies signature, algorithm, issuer, audience, expiry and required claims.
- * Returns { userId, jti }. Throws AppError 401 otherwise.
+ * Returns { userId, issuedAt, jti }. Throws AppError 401 otherwise.
  * TOKEN_EXPIRED tells the client to use its refresh cookie; INVALID_TOKEN does not.
  */
 export async function verifyAccessToken(token) {
@@ -47,7 +47,7 @@ export async function verifyAccessToken(token) {
   if (typeof payload.sub !== 'string' || !OBJECT_ID_REGEX.test(payload.sub)) {
     throw new AppError(401, 'INVALID_TOKEN', 'Invalid access token');
   }
-  return { userId: payload.sub, jti: payload.jti };
+  return { userId: payload.sub, issuedAt: payload.iat, jti: payload.jti };
 }
 
 // ---- Refresh tokens: random opaque values, stored only as SHA-256 hashes ----

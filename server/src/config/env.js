@@ -40,9 +40,11 @@ const envSchema = z.object({
   REFRESH_IDLE_DAYS: z.coerce.number().int().min(1).max(90).default(7),
   REFRESH_ABSOLUTE_DAYS: z.coerce.number().int().min(1).max(365).default(30),
 
-  // ---- Cookies and SMS ----
+  // ---- Cookies, SMS, rate limiting ----
   COOKIE_SECURE: z.enum(['true', 'false']).optional(),
   SMS_PROVIDER: z.enum(['console']).default('console'),
+  // Only ever set to "false" by automated tests. Refused in production.
+  RATE_LIMITS_ENABLED: z.enum(['true', 'false']).default('true'),
 });
 
 const parsed = envSchema.safeParse(process.env);
@@ -68,6 +70,9 @@ if (!parsed.success) {
     if (data.COOKIE_SECURE === 'false') {
       problems.push('  - COOKIE_SECURE: must be true in production');
     }
+    if (data.RATE_LIMITS_ENABLED === 'false') {
+      problems.push('  - RATE_LIMITS_ENABLED: cannot be disabled in production');
+    }
   }
 }
 
@@ -82,4 +87,5 @@ export const env = Object.freeze({
   ...data,
   COOKIE_SECURE:
     data.COOKIE_SECURE === undefined ? data.NODE_ENV === 'production' : data.COOKIE_SECURE === 'true',
+  RATE_LIMITS_ENABLED: data.RATE_LIMITS_ENABLED === 'true',
 });

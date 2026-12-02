@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
+import cookieParser from 'cookie-parser';
 import pinoHttp from 'pino-http';
 import { env } from './config/env.js';
 import { logger } from './utils/logger.js';
@@ -11,6 +12,8 @@ import { notFoundHandler, errorHandler } from './middleware/errorHandler.js';
 const app = express();
 
 app.disable('x-powered-by');
+// Behind a reverse proxy (Phase 7) "trust proxy" must be configured so that rate limits
+// see each client's real IP address.
 
 // Request logging with a request id (also returned to the client).
 app.use(
@@ -41,6 +44,7 @@ app.use(
 
 // Small body limit: file uploads get their own dedicated handling later.
 app.use(express.json({ limit: '100kb' }));
+app.use(cookieParser());
 
 app.use('/api/v1', routes);
 

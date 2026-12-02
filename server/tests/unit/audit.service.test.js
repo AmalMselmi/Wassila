@@ -2,8 +2,9 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import mongoose from 'mongoose';
 
-// Point this test file at a separate database BEFORE the app config is loaded.
-process.env.MONGODB_URI = process.env.MONGODB_URI.replace(/\/wassila(\?|$)/, '/wassila_test$1');
+// Each test file uses its OWN database, because node runs test files in parallel.
+const TEST_DB = 'wassila_test_audit';
+process.env.MONGODB_URI = process.env.MONGODB_URI.replace(/\/wassila(\?|$)/, `/${TEST_DB}$1`);
 
 const { connectDatabase, disconnectDatabase } = await import('../../src/config/database.js');
 const { default: AuditLog } = await import('../../src/models/AuditLog.js');
@@ -11,12 +12,12 @@ const { recordAudit, sanitizeDetails } = await import('../../src/audit/audit.ser
 
 before(async () => {
   await connectDatabase();
-  assert.ok(mongoose.connection.name.endsWith('_test'), 'tests must use the _test database');
+  assert.equal(mongoose.connection.name, TEST_DB, 'tests must use their own test database');
   await AuditLog.collection.deleteMany({});
 });
 
 after(async () => {
-  if (mongoose.connection.name.endsWith('_test')) {
+  if (mongoose.connection.name === TEST_DB) {
     await mongoose.connection.dropDatabase();
   }
   await disconnectDatabase();
@@ -64,9 +65,9 @@ test('recordAudit stores the actor, action, outcome and request id, without secr
 });
 
 test('recordAudit never throws, even when the entry is invalid', async () => {
-  const before = await AuditLog.countDocuments();
+  const countBefore = await AuditLog.countDocuments();
   await recordAudit({ action: 'NOT A VALID ACTION', outcome: 'success' });
-  assert.equal(await AuditLog.countDocuments(), before);
+  assert.equal(await AuditLog.countDocuments(), countBefore);
 });
 
 test('the audit log cannot be modified or deleted through the model', async () => {
