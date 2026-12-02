@@ -41,4 +41,6 @@ export const RATE_LIMITS = Object.freeze({
   login: { windowMs: 15 * MINUTE, limit: 20 },
   otp: { windowMs: 15 * MINUTE, limit: 15 },
   refresh: { windowMs: 15 * MINUTE, limit: 100 },
+  // Actions that re-check the password of a logged-in user (change password, delete account).
+  sensitive: { windowMs: 15 * MINUTE, limit: 10 },
 });

@@ -35,7 +35,7 @@ const phoneSchema = z
   .transform(normalizePhone)
   .refine(isE164, 'Enter a valid phone number');
 
-const passwordSchema = z
+export const passwordSchema = z
   .string()
   .min(PASSWORD_MIN_LENGTH, `Password must have at least ${PASSWORD_MIN_LENGTH} characters`)
   .refine(
@@ -77,4 +77,14 @@ export const loginSchema = z.strictObject({
   username: z.string().trim().toLowerCase().min(1).max(30),
   // Upper bound only protects the server from huge inputs. The real rule is checked in the service.
   password: z.string().min(1).max(128),
+});
+
+export const forgotPasswordSchema = z.strictObject({
+  phone: phoneSchema,
+});
+
+export const resetPasswordSchema = z.strictObject({
+  phone: phoneSchema,
+  code: codeSchema,
+  newPassword: passwordSchema,
 });

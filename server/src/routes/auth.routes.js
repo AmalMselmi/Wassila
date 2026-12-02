@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import * as controller from '../controllers/auth.controller.js';
+import * as accountController from '../controllers/account.controller.js';
 import { validate } from '../middleware/validate.js';
 import { authenticate } from '../middleware/authenticate.js';
 import { requireCsrfHeader } from '../middleware/csrf.js';
@@ -14,6 +15,8 @@ import {
   verifyPhoneSchema,
   resendPhoneSchema,
   loginSchema,
+  forgotPasswordSchema,
+  resetPasswordSchema,
 } from '../validators/auth.validators.js';
 
 const router = Router();
@@ -29,10 +32,15 @@ router.post('/phone/verify', otpLimiter, validate({ body: verifyPhoneSchema }), 
 router.post('/phone/resend', otpLimiter, validate({ body: resendPhoneSchema }), controller.resendPhoneCode);
 router.post('/login', loginLimiter, validate({ body: loginSchema }), controller.login);
 
+// Password reset by SMS code
+router.post('/password/forgot', otpLimiter, validate({ body: forgotPasswordSchema }), accountController.forgotPassword);
+router.post('/password/reset', otpLimiter, validate({ body: resetPasswordSchema }), accountController.resetPassword);
+
 // These two use the refresh cookie, so they require the CSRF header.
 router.post('/refresh', refreshLimiter, requireCsrfHeader, controller.refresh);
 router.post('/logout', requireCsrfHeader, controller.logout);
 
 router.get('/me', authenticate, controller.me);
+router.post('/logout-all', authenticate, accountController.logoutAll);
 
 export default router;
