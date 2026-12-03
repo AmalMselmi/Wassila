@@ -34,11 +34,14 @@ export function errorHandler(err, req, res, next) {
   const known = normalizeError(err);
   const isUnexpected = known === null;
   const statusCode = isUnexpected ? 500 : known.statusCode;
+  const log = req.log ?? logger;
 
-  if (statusCode >= 500) {
-    req.log?.error({ err }, 'Unhandled error') ?? logger.error({ err }, 'Unhandled error');
+  if (isUnexpected) {
+    log.error({ err }, 'Unhandled error');
+  } else if (statusCode >= 500) {
+    log.error({ err, code: known.code }, known.message);
   } else {
-    req.log?.warn({ code: known.code, status: statusCode }, known.message);
+    log.warn({ code: known.code, status: statusCode }, known.message);
   }
 
   const body = {
@@ -50,7 +53,10 @@ export function errorHandler(err, req, res, next) {
     },
   };
   if (!isUnexpected && known.details !== undefined) body.error.details = known.details;
-  if (env.NODE_ENV === 'development' && err?.stack) body.error.stack = err.stack;
+  // Stack traces: only for unexpected errors, only in development, never in production.
+  if (env.NODE_ENV === 'development' && isUnexpected && err?.stack) {
+    body.error.stack = err.stack;
+  }
 
   return res.status(statusCode).json(body);
 }

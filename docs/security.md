@@ -1,0 +1,58 @@
+# Wassila: security overview
+
+This document lists what is implemented, where it is tested, and what is still missing.
+It does not claim the application is completely secure.
+
+## Implemented controls (Phase 3)
+
+| Area | Control | Tested in |
+|---|---|---|
+| Passwords | bcrypt, cost 12, 10-character minimum, 72-byte cap, small blocklist of weak passwords | `password.service.test.js`, `auth.test.js` |
+| Access tokens | JWT, HS256 pinned, 15 minutes, issuer / audience / expiry / required claims checked, no role claim | `token.service.test.js` |
+| Refresh tokens | Random opaque value, stored only as SHA-256 hash, rotated on every use, reuse detection revokes the whole session | `auth.test.js` |
+| Refresh cookie | HttpOnly, SameSite=Strict, limited to `/api/v1/auth`, Secure outside development | `auth.test.js` |
+| CSRF | Custom header required on cookie endpoints, origin allowlist, SameSite=Strict | `auth.test.js` |
+| Brute force | Per-IP rate limits, per-account lock after 5 failures (15 min), same error and timing for unknown users | `auth.test.js`, `security.test.js` |
+| Phone verification and reset | SMS code (6 digits, 10 minutes, 5 attempts, single use, HMAC-stored, bound to user and purpose) | `otp.service.test.js`, `account.test.js` |
+| Input validation | Strict Zod schemas: unknown fields rejected, operators like `{"$ne": null}` rejected, no role or status through the API | `auth.test.js`, `account.test.js`, `rbac.test.js` |
+| Authorization | User reloaded from the database on every request (suspension and role changes apply immediately), role gate for admin routes, ownership checks answer 404 | `rbac.test.js`, `ownership.test.js` |
+| Privacy | Phone and gender hidden by default, explicit serializers, public profile exposes no private field | `account.test.js` |
+| Audit | Separate append-only audit log (application level), secrets stripped, denied admin attempts recorded | `audit.service.test.js`, `rbac.test.js` |
+| HTTP | Helmet headers, CORS allowlist, 100 KB body limit, no-store on auth responses, clean JSON errors, no stack traces for known errors | `security.test.js` |
+| Account deletion | Password and confirmation required, blocked while orders or trips are active, personal data removed | `account.test.js` |
+
+## Administrator capabilities
+
+Every route under `/api/v1/admin` requires a valid login and the `admin` role (checked on the backend
+from the database record). Denied attempts are audited. Admin accounts cannot be created through
+the API, and cannot delete themselves through the self-service endpoint.
+
+| Capability | Status |
+|---|---|
+| Read the audit log | Implemented |
+| Verify, suspend, delete users; filter by role and status | Phase 5 |
+| Moderate resources (approve, or reject with a reason) | Phase 5 |
+| Handle forum reports and trip reports | Phase 5 |
+| View SOS alerts, cancel problematic trips | Phase 5 |
+| Platform statistics | Phase 5 |
+| Manage the AI knowledge base | Phase 6 |
+
+## Known limitations
+
+- **Rate limits** use memory: they reset on restart and are per process. Behind a reverse proxy the app must be told to trust it, otherwise all users look like one IP (Phase 7).
+- **Account lock** can be abused to lock someone out on purpose. The per-IP limit reduces this.
+- **Usernames** are public, so a taken username is reported. Phone numbers are not revealed.
+- **SMS** uses a development driver that prints codes to the server terminal. A real provider (paid) is required for production, and the app refuses to start in production with the development driver.
+- **Development setup**: HTTP only, MongoDB without authentication (port bound to localhost). Production needs HTTPS, database authentication and a keyfile (Phase 7).
+- **Audit log** is append-only at the application level only. Database-level protection (a user without update or delete rights) is planned for Phase 7.
+- **JWT** uses a shared secret (HS256). That is appropriate for a single service, and would change if tokens had to be verified by other services.
+- **Account deletion** does not yet remove identity-verification image files (no upload exists yet) and does not check accepted passenger requests.
+- **No per-device session list** (log out everywhere is available).
+- **The weak-password list** is short. Breached-password checks are not implemented.
+
+## Planned (not implemented yet)
+
+- File upload hardening: size and type checks from file content, random names, private storage, authorised downloads, scanner hook (Phase 5).
+- Tests for XSS payloads in the forum, IDOR on orders, trips and documents, and malicious uploads (Phase 5).
+- AI security: prompt-injection defences, quotas, private-data rules (Phase 6).
+- Dependency scanning and security checks in CI, non-root production images, HTTPS (Phase 7).
