@@ -1,0 +1,78 @@
+{
+  "app": { "name": "Wassila" },
+  "common": { "loading": "Chargement…", "yes": "Oui", "no": "Non" },
+  "language": { "label": "Langue" },
+  "nav": {
+    "main": "Navigation principale",
+    "home": "Accueil",
+    "login": "Se connecter",
+    "logout": "Se déconnecter",
+    "account": "Mon compte"
+  },
+  "home": {
+    "title": "Bienvenue sur Wassila",
+    "subtitle": "La plateforme qui relie les agricultrices, les artisanes, les acheteurs et les transporteurs en Tunisie.",
+    "status": "Application en cours de développement : les modules arrivent progressivement.",
+    "cta": "Se connecter"
+  },
+  "login": {
+    "title": "Connexion",
+    "username": "Nom d’utilisateur",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "submitting": "Connexion…"
+  },
+  "account": {
+    "title": "Mon compte",
+    "username": "Nom d’utilisateur",
+    "role": "Rôle",
+    "governorate": "Gouvernorat",
+    "phone": "Téléphone",
+    "phoneVerified": "Téléphone vérifié",
+    "identity": "Vérification d’identité"
+  },
+  "roles": { "member": "Membre", "transporter": "Transporteur", "admin": "Administrateur" },
+  "identity": {
+    "unverified": "Non vérifiée",
+    "pending": "En attente",
+    "verified": "Vérifiée",
+    "rejected": "Refusée"
+  },
+  "notFound": { "title": "Page introuvable", "back": "Retour à l’accueil" },
+  "errors": {
+    "INVALID_CREDENTIALS": "Nom d’utilisateur ou mot de passe incorrect.",
+    "ACCOUNT_LOCKED": "Trop de tentatives échouées. Réessayez plus tard.",
+    "ACCOUNT_SUSPENDED": "Ce compte est suspendu.",
+    "PHONE_NOT_VERIFIED": "Le numéro de téléphone n’est pas vérifié.",
+    "RATE_LIMITED": "Trop de demandes. Réessayez plus tard.",
+    "VALIDATION_ERROR": "Données invalides.",
+    "NETWORK_ERROR": "Impossible de joindre le serveur.",
+    "UNKNOWN": "Une erreur inattendue est survenue."
+  },
+  "governorates": {
+    "ariana": "Ariana",
+    "beja": "Béja",
+    "ben-arous": "Ben Arous",
+    "bizerte": "Bizerte",
+    "gabes": "Gabès",
+    "gafsa": "Gafsa",
+    "jendouba": "Jendouba",
+    "kairouan": "Kairouan",
+    "kasserine": "Kasserine",
+    "kebili": "Kébili",
+    "kef": "Le Kef",
+    "mahdia": "Mahdia",
+    "manouba": "La Manouba",
+    "medenine": "Médenine",
+    "monastir": "Monastir",
+    "nabeul": "Nabeul",
+    "sfax": "Sfax",
+    "sidi-bouzid": "Sidi Bouzid",
+    "siliana": "Siliana",
+    "sousse": "Sousse",
+    "tataouine": "Tataouine",
+    "tozeur": "Tozeur",
+    "tunis": "Tunis",
+    "zaghouan": "Zaghouan"
+  }
+}

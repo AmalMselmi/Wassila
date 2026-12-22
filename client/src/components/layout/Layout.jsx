@@ -1,0 +1,44 @@
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { useAuth } from '../../hooks/useAuth.js';
+import LanguageSwitcher from './LanguageSwitcher.jsx';
+
+export default function Layout() {
+  const { t } = useTranslation();
+  const { status, logout } = useAuth();
+  const navigate = useNavigate();
+
+  async function handleLogout() {
+    await logout();
+    navigate('/');
+  }
+
+  return (
+    <>
+      <header className="site-header">
+        <Link to="/" className="brand">
+          {t('app.name')}
+        </Link>
+
+        <nav className="site-nav" aria-label={t('nav.main')}>
+          <NavLink to="/" end>
+            {t('nav.home')}
+          </NavLink>
+          {status === 'authenticated' && <NavLink to="/account">{t('nav.account')}</NavLink>}
+          {status === 'anonymous' && <NavLink to="/login">{t('nav.login')}</NavLink>}
+          {status === 'authenticated' && (
+            <button type="button" className="btn-link" onClick={handleLogout}>
+              {t('nav.logout')}
+            </button>
+          )}
+        </nav>
+
+        <LanguageSwitcher />
+      </header>
+
+      <main className="container">
+        <Outlet />
+      </main>
+    </>
+  );
+}

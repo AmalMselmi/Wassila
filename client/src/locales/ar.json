@@ -1,0 +1,78 @@
+{
+  "app": { "name": "وسيلة" },
+  "common": { "loading": "جارٍ التحميل…", "yes": "نعم", "no": "لا" },
+  "language": { "label": "اللغة" },
+  "nav": {
+    "main": "التنقل الرئيسي",
+    "home": "الرئيسية",
+    "login": "تسجيل الدخول",
+    "logout": "تسجيل الخروج",
+    "account": "حسابي"
+  },
+  "home": {
+    "title": "مرحبا بك في وسيلة",
+    "subtitle": "المنصة التي تربط الفلاحات والحرفيات والمشترين والناقلين في تونس.",
+    "status": "التطبيق قيد التطوير: الخدمات تضاف تدريجيا.",
+    "cta": "تسجيل الدخول"
+  },
+  "login": {
+    "title": "تسجيل الدخول",
+    "username": "اسم المستخدم",
+    "password": "كلمة المرور",
+    "submit": "دخول",
+    "submitting": "جارٍ الدخول…"
+  },
+  "account": {
+    "title": "حسابي",
+    "username": "اسم المستخدم",
+    "role": "الصفة",
+    "governorate": "الولاية",
+    "phone": "الهاتف",
+    "phoneVerified": "تم التحقق من الهاتف",
+    "identity": "التحقق من الهوية"
+  },
+  "roles": { "member": "عضو", "transporter": "ناقل", "admin": "مشرف" },
+  "identity": {
+    "unverified": "غير موثقة",
+    "pending": "قيد المراجعة",
+    "verified": "موثقة",
+    "rejected": "مرفوضة"
+  },
+  "notFound": { "title": "الصفحة غير موجودة", "back": "العودة إلى الرئيسية" },
+  "errors": {
+    "INVALID_CREDENTIALS": "اسم المستخدم أو كلمة المرور غير صحيحة.",
+    "ACCOUNT_LOCKED": "محاولات فاشلة كثيرة. حاول لاحقا.",
+    "ACCOUNT_SUSPENDED": "هذا الحساب موقوف.",
+    "PHONE_NOT_VERIFIED": "لم يتم التحقق من رقم الهاتف.",
+    "RATE_LIMITED": "طلبات كثيرة. حاول لاحقا.",
+    "VALIDATION_ERROR": "بيانات غير صالحة.",
+    "NETWORK_ERROR": "تعذر الاتصال بالخادم.",
+    "UNKNOWN": "حدث خطأ غير متوقع."
+  },
+  "governorates": {
+    "ariana": "أريانة",
+    "beja": "باجة",
+    "ben-arous": "بن عروس",
+    "bizerte": "بنزرت",
+    "gabes": "قابس",
+    "gafsa": "قفصة",
+    "jendouba": "جندوبة",
+    "kairouan": "القيروان",
+    "kasserine": "القصرين",
+    "kebili": "قبلي",
+    "kef": "الكاف",
+    "mahdia": "المهدية",
+    "manouba": "منوبة",
+    "medenine": "مدنين",
+    "monastir": "المنستير",
+    "nabeul": "نابل",
+    "sfax": "صفاقس",
+    "sidi-bouzid": "سيدي بوزيد",
+    "siliana": "سليانة",
+    "sousse": "سوسة",
+    "tataouine": "تطاوين",
+    "tozeur": "توزر",
+    "tunis": "تونس",
+    "zaghouan": "زغوان"
+  }
+}
