@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router-dom';
 import Layout from '../components/layout/Layout.jsx';
 import RequireAuth from './RequireAuth.jsx';
+import RequireRole from './RequireRole.jsx';
 import PublicOnly from './PublicOnly.jsx';
 import HomePage from '../pages/HomePage.jsx';
 import NotFoundPage from '../pages/NotFoundPage.jsx';
@@ -10,6 +11,7 @@ import RegisterPage from '../features/auth/RegisterPage.jsx';
 import VerifyPhonePage from '../features/auth/VerifyPhonePage.jsx';
 import ForgotPasswordPage from '../features/auth/ForgotPasswordPage.jsx';
 import ResetPasswordPage from '../features/auth/ResetPasswordPage.jsx';
+import AdminPage from '../features/admin/AdminPage.jsx';
 
 export default function AppRoutes() {
   return (
@@ -29,6 +31,11 @@ export default function AppRoutes() {
         {/* Only for signed-in users */}
         <Route element={<RequireAuth />}>
           <Route path="account" element={<AccountPage />} />
+
+          {/* Only for administrators (the server checks this too) */}
+          <Route element={<RequireRole roles={['admin']} />}>
+            <Route path="admin" element={<AdminPage />} />
+          </Route>
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />

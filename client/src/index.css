@@ -263,3 +263,82 @@ a {
 .details dd {
   margin: 0;
 }
+
+/* ---- Admin ---- */
+h2 {
+  margin-block: 1.5rem 0.5rem;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0.5rem 1rem;
+}
+
+.toolbar select {
+  padding: 0.4rem;
+  border: 1px solid #bbb;
+  border-radius: 0.4rem;
+  background: #fff;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+
+.table-wrap.is-loading {
+  opacity: 0.6;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+/* The caption is for screen readers only. */
+.table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.table th,
+.table td {
+  padding: 0.5rem 0.75rem;
+  text-align: start;
+  white-space: nowrap;
+  border-block-end: 1px solid var(--line);
+}
+
+.badge {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.badge-success {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.badge-failure,
+.badge-denied {
+  background: var(--error-bg);
+  color: var(--brand-dark);
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
+}

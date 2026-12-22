@@ -1,5 +1,5 @@
 /* global process */
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
 // Inside Docker this is http://server:4000 (set in docker-compose.yml).
@@ -22,5 +22,9 @@ export default defineConfig({
         changeOrigin: true,
       },
     },
+  },
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./src/test/setup.js'],
   },
 });

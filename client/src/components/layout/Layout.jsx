@@ -5,7 +5,7 @@ import LanguageSwitcher from './LanguageSwitcher.jsx';
 
 export default function Layout() {
   const { t } = useTranslation();
-  const { status, logout } = useAuth();
+  const { status, user, logout } = useAuth();
   const navigate = useNavigate();
 
   async function handleLogout() {
@@ -25,6 +25,7 @@ export default function Layout() {
             {t('nav.home')}
           </NavLink>
           {status === 'authenticated' && <NavLink to="/account">{t('nav.account')}</NavLink>}
+          {user?.role === 'admin' && <NavLink to="/admin">{t('nav.admin')}</NavLink>}
           {status === 'anonymous' && <NavLink to="/login">{t('nav.login')}</NavLink>}
           {status === 'anonymous' && <NavLink to="/register">{t('nav.register')}</NavLink>}
           {status === 'authenticated' && (

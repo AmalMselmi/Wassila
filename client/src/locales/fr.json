@@ -8,7 +8,8 @@
     "login": "Se connecter",
     "register": "Créer un compte",
     "logout": "Se déconnecter",
-    "account": "Mon compte"
+    "account": "Mon compte",
+    "admin": "Administration"
   },
   "home": {
     "title": "Bienvenue sur Wassila",
@@ -79,6 +80,31 @@
     "phone": "Téléphone",
     "phoneVerified": "Téléphone vérifié",
     "identity": "Vérification d’identité"
+  },
+  "admin": {
+    "title": "Administration",
+    "intro": "Espace réservé aux administrateurs. D’autres outils (utilisateurs, modération, statistiques) arrivent avec les modules de la plateforme.",
+    "auditTitle": "Journal d’audit",
+    "outcomeFilter": "Résultat",
+    "outcomeAll": "Tous",
+    "empty": "Aucune entrée pour ce filtre.",
+    "page": "Page {{page}} sur {{pages}}",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "total": "Total : {{total}}",
+    "columns": {
+      "date": "Date",
+      "action": "Action",
+      "outcome": "Résultat",
+      "role": "Rôle",
+      "target": "Cible"
+    }
+  },
+  "outcomes": { "success": "Réussi", "failure": "Échec", "denied": "Refusé" },
+  "forbidden": {
+    "title": "Accès refusé",
+    "body": "Vous n’avez pas la permission de voir cette page.",
+    "back": "Retour à l’accueil"
   },
   "roles": { "member": "Membre", "transporter": "Transporteur", "admin": "Administrateur" },
   "identity": {
