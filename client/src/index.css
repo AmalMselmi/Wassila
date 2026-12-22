@@ -7,6 +7,9 @@
   --card: #ffffff;
   --line: #e5e5e5;
   --error-bg: #fdeaed;
+  --success: #1a7f37;
+  --success-bg: #e6f4ea;
+  --info-bg: #eef3fb;
   font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Roboto, sans-serif;
   color: var(--ink);
   background: var(--bg);
@@ -109,7 +112,11 @@ h1 {
   color: var(--muted);
 }
 
-/* ---- Forms and buttons ---- */
+a {
+  color: var(--brand);
+}
+
+/* ---- Forms ---- */
 .field {
   margin-block-end: 1rem;
 }
@@ -120,14 +127,50 @@ h1 {
   font-weight: 600;
 }
 
-.field input {
+.field input[type='text'],
+.field input[type='tel'],
+.field input[type='password'],
+.field select {
   width: 100%;
   padding: 0.65rem;
   border: 1px solid #bbb;
   border-radius: 0.5rem;
+  background: #fff;
   font-size: 1rem;
 }
 
+.field [aria-invalid='true'] {
+  border-color: var(--brand);
+}
+
+.hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.field-error {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--brand-dark);
+}
+
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-weight: 400;
+}
+
+.checkbox input {
+  margin-block-start: 0.25rem;
+}
+
+.form-links {
+  margin-block: 1rem 0;
+}
+
+/* ---- Buttons ---- */
 .btn {
   display: inline-block;
   padding: 0.7rem 1.2rem;
@@ -149,6 +192,16 @@ h1 {
   cursor: not-allowed;
 }
 
+.btn-secondary {
+  background: var(--card);
+  color: var(--brand);
+  border: 1px solid var(--brand);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--error-bg);
+}
+
 .btn-link {
   padding: 0.25rem 0;
   border: 0;
@@ -158,11 +211,38 @@ h1 {
   cursor: pointer;
 }
 
+.btn-link:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ---- Messages ---- */
+.alert,
 .error {
+  margin-block: 0 1rem;
   padding: 0.6rem 0.8rem;
   border-radius: 0.5rem;
+}
+
+.alert-error,
+.error {
   background: var(--error-bg);
   color: var(--brand-dark);
+}
+
+.alert-success {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.alert-info {
+  background: var(--info-bg);
 }
 
 /* ---- Account details ---- */

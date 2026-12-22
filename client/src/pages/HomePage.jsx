@@ -12,9 +12,14 @@ export default function HomePage() {
       <p className="lead">{t('home.subtitle')}</p>
       <p className="muted">{t('home.status')}</p>
       {status === 'anonymous' && (
-        <Link to="/login" className="btn">
-          {t('home.cta')}
-        </Link>
+        <p className="actions">
+          <Link to="/register" className="btn">
+            {t('nav.register')}
+          </Link>
+          <Link to="/login" className="btn btn-secondary">
+            {t('nav.login')}
+          </Link>
+        </p>
       )}
     </section>
   );

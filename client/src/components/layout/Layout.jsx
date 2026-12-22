@@ -26,6 +26,7 @@ export default function Layout() {
           </NavLink>
           {status === 'authenticated' && <NavLink to="/account">{t('nav.account')}</NavLink>}
           {status === 'anonymous' && <NavLink to="/login">{t('nav.login')}</NavLink>}
+          {status === 'anonymous' && <NavLink to="/register">{t('nav.register')}</NavLink>}
           {status === 'authenticated' && (
             <button type="button" className="btn-link" onClick={handleLogout}>
               {t('nav.logout')}

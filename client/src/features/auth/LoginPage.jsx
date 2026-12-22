@@ -1,6 +1,8 @@
 import { useState } from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import Alert from '../../components/common/Alert.jsx';
+import FormField from '../../components/forms/FormField.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
 import { errorCode } from '../../utils/errors.js';
 
@@ -15,6 +17,7 @@ export default function LoginPage() {
 
   // Back to the page the user wanted, or to the account page.
   const destination = location.state?.from?.pathname ?? '/account';
+  const notice = location.state?.notice;
 
   if (status === 'authenticated') {
     return <Navigate to={destination} replace />;
@@ -40,46 +43,45 @@ export default function LoginPage() {
     <section className="narrow">
       <h1>{t('login.title')}</h1>
 
+      {notice && <Alert type="success">{t(`login.notice.${notice}`, { defaultValue: '' })}</Alert>}
+
       <form onSubmit={handleSubmit} noValidate>
-        <div className="field">
-          <label htmlFor="username">{t('login.username')}</label>
-          <input
-            id="username"
-            name="username"
-            type="text"
-            dir="ltr"
-            autoComplete="username"
-            autoCapitalize="none"
-            required
-            value={form.username}
-            onChange={handleChange}
-          />
-        </div>
+        <FormField
+          id="username"
+          label={t('login.username')}
+          type="text"
+          dir="ltr"
+          autoComplete="username"
+          autoCapitalize="none"
+          required
+          value={form.username}
+          onChange={handleChange}
+        />
 
-        <div className="field">
-          <label htmlFor="password">{t('login.password')}</label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            dir="ltr"
-            autoComplete="current-password"
-            required
-            value={form.password}
-            onChange={handleChange}
-          />
-        </div>
+        <FormField
+          id="password"
+          label={t('login.password')}
+          type="password"
+          dir="ltr"
+          autoComplete="current-password"
+          required
+          value={form.password}
+          onChange={handleChange}
+        />
 
-        {error && (
-          <p className="error" role="alert">
-            {t(`errors.${error}`, { defaultValue: t('errors.UNKNOWN') })}
-          </p>
-        )}
+        {error && <Alert type="error">{t(`errors.${error}`, { defaultValue: t('errors.UNKNOWN') })}</Alert>}
 
         <button type="submit" className="btn" disabled={submitting || !form.username || !form.password}>
           {submitting ? t('login.submitting') : t('login.submit')}
         </button>
       </form>
+
+      <p className="form-links">
+        <Link to="/forgot-password">{t('login.forgot')}</Link>
+      </p>
+      <p className="form-links">
+        {t('login.noAccount')} <Link to="/register">{t('nav.register')}</Link>
+      </p>
     </section>
   );
 }
