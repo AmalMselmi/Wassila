@@ -1,0 +1,170 @@
+{
+  "nav": { "market": "السوق", "myProducts": "منتجاتي", "orders": "الطلبات" },
+  "pagination": {
+    "previous": "السابق",
+    "next": "التالي",
+    "page": "الصفحة {{page}} من {{pages}}",
+    "total": "المجموع: {{total}}"
+  },
+  "units": { "kg": "كغ", "l": "ل", "piece": "قطعة", "dozen": "دزينة", "box": "صندوق" },
+  "categories": {
+    "olive-products": "منتجات الزيتون",
+    "dates": "تمور",
+    "fruits": "فواكه",
+    "vegetables": "خضر",
+    "cereals-legumes": "حبوب وقطاني",
+    "herbs-spices": "أعشاب وتوابل",
+    "dairy-eggs": "ألبان وبيض",
+    "honey": "عسل",
+    "preserves": "مصبرات",
+    "handicrafts": "حرف يدوية",
+    "textiles": "منسوجات",
+    "pottery": "خزف",
+    "other": "أخرى"
+  },
+  "productStatus": {
+    "active": "نشط",
+    "paused": "متوقف مؤقتا",
+    "sold_out": "نفد المخزون",
+    "removed": "محذوف"
+  },
+  "orderStatus": {
+    "pending": "قيد الانتظار",
+    "counter_offered": "عرض مضاد",
+    "accepted": "مقبولة",
+    "preparing": "قيد التحضير",
+    "dispatched": "تم الشحن",
+    "delivered": "تم التسليم",
+    "rejected": "مرفوضة",
+    "cancelled": "ملغاة"
+  },
+  "deliveryMethods": {
+    "pickup": "استلام من المكان",
+    "seller_delivery": "توصيل من البائع",
+    "transport": "نقل عبر ناقل"
+  },
+  "market": {
+    "title": "السوق",
+    "searchLabel": "عمّ تبحث؟",
+    "search": "بحث",
+    "category": "الصنف",
+    "allCategories": "الكل",
+    "governorate": "الولاية",
+    "allGovernorates": "الكل",
+    "sort": "الترتيب",
+    "sorts": { "newest": "الأحدث", "price_asc": "السعر تصاعديا", "price_desc": "السعر تنازليا" },
+    "empty": "لا توجد منتجات مطابقة لبحثك.",
+    "soldOut": "نفد المخزون",
+    "verified": "هوية موثقة"
+  },
+  "product": {
+    "perUnit": "{{price}} / {{unit}}",
+    "available": "المتوفر: {{quantity}} {{unit}}",
+    "minOrder": "الحد الأدنى للطلب: {{quantity}} {{unit}}",
+    "seller": "البائع",
+    "batch": "دفعة التتبع: {{code}}",
+    "loginToOrder": "سجل الدخول للطلب",
+    "yourProduct": "هذا منتجك.",
+    "order": {
+      "title": "اطلب",
+      "quantity": "الكمية ({{unit}})",
+      "delivery": "طريقة التسليم",
+      "note": "رسالة للبائع (اختياري)",
+      "estimate": "المجموع التقديري: {{total}}",
+      "info": "يجب أن يقبل البائع طلبك. السعر النهائي يحسبه الخادم.",
+      "submit": "إرسال الطلب",
+      "submitting": "جارٍ الإرسال…"
+    }
+  },
+  "myProducts": {
+    "title": "منتجاتي",
+    "new": "إضافة منتج",
+    "empty": "ليس لديك أي منتج بعد.",
+    "edit": "تعديل",
+    "pause": "إيقاف مؤقت",
+    "activate": "إعادة التفعيل",
+    "remove": "حذف",
+    "confirmRemove": "حذف هذا المنتج؟ لن يعود ظاهرا.",
+    "stock": "المخزون: {{quantity}} {{unit}}"
+  },
+  "productForm": {
+    "createTitle": "منتج جديد",
+    "editTitle": "تعديل المنتج",
+    "title": "العنوان",
+    "description": "الوصف",
+    "category": "الصنف",
+    "choose": "اختر…",
+    "price": "سعر الوحدة (دينار)",
+    "priceHint": "مثال: 4,500",
+    "unit": "الوحدة",
+    "quantity": "الكمية المتوفرة",
+    "minOrder": "الحد الأدنى للطلب (اختياري)",
+    "governorate": "الولاية",
+    "save": "حفظ",
+    "saving": "جارٍ الحفظ…",
+    "cancel": "إلغاء"
+  },
+  "orders": {
+    "title": "الطلبات",
+    "asBuyer": "مشترياتي",
+    "asSeller": "مبيعاتي",
+    "empty": "لا توجد طلبات.",
+    "with": "مع {{name}}"
+  },
+  "order": {
+    "title": "الطلب {{code}}",
+    "product": "المنتج",
+    "quantity": "الكمية",
+    "unitPrice": "سعر الوحدة",
+    "total": "المجموع",
+    "delivery": "طريقة التسليم",
+    "buyerNote": "رسالة المشتري",
+    "buyer": "المشتري",
+    "seller": "البائع",
+    "contact": "الهاتف",
+    "phoneAfterAccept": "يتم تبادل رقم الهاتف بعد قبول الطلب.",
+    "counterOffer": "عرض البائع المضاد: {{quantity}} {{unit}} بسعر {{price}} للوحدة.",
+    "counterOfferMessage": "الرسالة: {{message}}",
+    "reason": "السبب (اختياري)",
+    "history": "السجل",
+    "by": { "buyer": "المشتري", "seller": "البائع" },
+    "actions": {
+      "accept": "قبول",
+      "reject": "رفض",
+      "counterOffer": "عرض مضاد",
+      "prepare": "تحديد قيد التحضير",
+      "dispatch": "تحديد كمشحونة",
+      "cancel": "إلغاء الطلب",
+      "confirmDelivery": "تأكيد الاستلام",
+      "newCode": "إنشاء رمز جديد"
+    },
+    "counter": {
+      "quantity": "الكمية المقترحة (اختياري)",
+      "price": "سعر الوحدة المقترح بالدينار (اختياري)",
+      "message": "رسالة (اختياري)",
+      "send": "إرسال العرض المضاد"
+    },
+    "deliveryCode": {
+      "title": "رمز التسليم",
+      "intro": "اعرض رمز الاستجابة السريعة أو هذا الرمز على المشتري عند التسليم. لن يظهر مرة أخرى بعد مغادرة هذه الصفحة.",
+      "expires": "صالح إلى غاية {{date}}",
+      "qrAlt": "رمز الاستجابة السريعة للتسليم",
+      "buyerLabel": "رمز التسليم",
+      "buyerHelp": "أدخل الرمز الذي سلمه لك البائع، أو امسح رمز الاستجابة السريعة بهاتفك."
+    }
+  },
+  "errors": {
+    "INSUFFICIENT_STOCK": "المخزون غير كاف لهذه الكمية.",
+    "BELOW_MINIMUM": "الكمية أقل من الحد الأدنى للطلب.",
+    "ORDER_ALREADY_OPEN": "لديك طلب جار لهذا المنتج.",
+    "OWN_PRODUCT": "لا يمكنك طلب منتجك الخاص.",
+    "INVALID_TRANSITION": "هذا الإجراء لم يعد ممكنا لهذا الطلب.",
+    "ORDER_CHANGED": "تم تعديل الطلب للتو. أعد تحميل الصفحة.",
+    "INVALID_DELIVERY_TOKEN": "رمز التسليم غير صحيح أو منتهي الصلاحية.",
+    "FORBIDDEN": "ليس لك الحق في فعل ذلك.",
+    "NOT_FOUND": "العنصر غير موجود.",
+    "INVALID_QUANTITY": "أدخل كمية صالحة.",
+    "INVALID_PRICE": "أدخل سعرا صالحا.",
+    "INVALID_BATCH": "دفعة التتبع غير موجودة."
+  }
+}

@@ -12,6 +12,12 @@ import VerifyPhonePage from '../features/auth/VerifyPhonePage.jsx';
 import ForgotPasswordPage from '../features/auth/ForgotPasswordPage.jsx';
 import ResetPasswordPage from '../features/auth/ResetPasswordPage.jsx';
 import AdminPage from '../features/admin/AdminPage.jsx';
+import MarketPage from '../features/market/MarketPage.jsx';
+import ProductPage from '../features/market/ProductPage.jsx';
+import MyProductsPage from '../features/market/MyProductsPage.jsx';
+import ProductFormPage from '../features/market/ProductFormPage.jsx';
+import OrdersPage from '../features/orders/OrdersPage.jsx';
+import OrderPage from '../features/orders/OrderPage.jsx';
 
 export default function AppRoutes() {
   return (
@@ -19,6 +25,10 @@ export default function AppRoutes() {
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route path="login" element={<LoginPage />} />
+
+        {/* Public: anyone can browse the market */}
+        <Route path="market" element={<MarketPage />} />
+        <Route path="market/:id" element={<ProductPage />} />
 
         {/* Only for visitors who are not signed in */}
         <Route element={<PublicOnly />}>
@@ -31,6 +41,15 @@ export default function AppRoutes() {
         {/* Only for signed-in users */}
         <Route element={<RequireAuth />}>
           <Route path="account" element={<AccountPage />} />
+
+          {/* Members and transporters trade (the server checks this too) */}
+          <Route element={<RequireRole roles={['member', 'transporter']} />}>
+            <Route path="my-products" element={<MyProductsPage />} />
+            <Route path="my-products/new" element={<ProductFormPage />} />
+            <Route path="my-products/:id/edit" element={<ProductFormPage />} />
+            <Route path="orders" element={<OrdersPage />} />
+            <Route path="orders/:id" element={<OrderPage />} />
+          </Route>
 
           {/* Only for administrators (the server checks this too) */}
           <Route element={<RequireRole roles={['admin']} />}>

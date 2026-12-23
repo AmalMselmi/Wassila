@@ -21,7 +21,7 @@ const sellersOnly = [authenticate, requireRole(ROLES.MEMBER, ROLES.TRANSPORTER)]
 router.get('/', validate({ query: listProductsQuerySchema }), controller.list);
 
 router.get('/mine', ...sellersOnly, validate({ query: myProductsQuerySchema }), controller.listMine);
-
+router.get('/mine/:id', ...sellersOnly, validate({ params: idParamsSchema }), controller.getMine);
 router.get('/:id', validate({ params: idParamsSchema }), controller.get);
 
 router.post('/', ...sellersOnly, validate({ body: createProductSchema }), controller.create);

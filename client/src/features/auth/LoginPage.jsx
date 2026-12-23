@@ -16,8 +16,8 @@ export default function LoginPage() {
   const [submitting, setSubmitting] = useState(false);
 
   // Back to the page the user wanted, or to the account page.
-  const destination = location.state?.from?.pathname ?? '/account';
-  const notice = location.state?.notice;
+  const from = location.state?.from;
+  const destination = from ? `${from.pathname}${from.search ?? ''}${from.hash ?? ''}` : '/account';  const notice = location.state?.notice;
 
   if (status === 'authenticated') {
     return <Navigate to={destination} replace />;

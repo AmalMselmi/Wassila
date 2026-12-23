@@ -167,3 +167,10 @@ export async function removeProduct(user, id) {
   product.status = PRODUCT_STATUS.REMOVED;
   await product.save();
 }
+
+/** One of the user's own products, in any visible state (used by the edit screen). */
+export async function getMyProduct(user, id) {
+  const product = await loadOwnProduct(user, id);
+  const populated = await Product.findById(product._id).populate('batch', 'code');
+  return serializeProduct(populated, { own: true });
+}

@@ -1,0 +1,170 @@
+{
+  "nav": { "market": "Marché", "myProducts": "Mes produits", "orders": "Commandes" },
+  "pagination": {
+    "previous": "Précédent",
+    "next": "Suivant",
+    "page": "Page {{page}} sur {{pages}}",
+    "total": "Total : {{total}}"
+  },
+  "units": { "kg": "kg", "l": "L", "piece": "pièce", "dozen": "douzaine", "box": "caisse" },
+  "categories": {
+    "olive-products": "Produits de l’olivier",
+    "dates": "Dattes",
+    "fruits": "Fruits",
+    "vegetables": "Légumes",
+    "cereals-legumes": "Céréales et légumineuses",
+    "herbs-spices": "Herbes et épices",
+    "dairy-eggs": "Produits laitiers et œufs",
+    "honey": "Miel",
+    "preserves": "Conserves",
+    "handicrafts": "Artisanat",
+    "textiles": "Textiles",
+    "pottery": "Poterie",
+    "other": "Autres"
+  },
+  "productStatus": {
+    "active": "Actif",
+    "paused": "En pause",
+    "sold_out": "Épuisé",
+    "removed": "Supprimé"
+  },
+  "orderStatus": {
+    "pending": "En attente",
+    "counter_offered": "Contre-proposition",
+    "accepted": "Acceptée",
+    "preparing": "En préparation",
+    "dispatched": "Expédiée",
+    "delivered": "Livrée",
+    "rejected": "Refusée",
+    "cancelled": "Annulée"
+  },
+  "deliveryMethods": {
+    "pickup": "Retrait sur place",
+    "seller_delivery": "Livraison par le vendeur",
+    "transport": "Transport par un transporteur"
+  },
+  "market": {
+    "title": "Marché",
+    "searchLabel": "Que cherchez-vous ?",
+    "search": "Rechercher",
+    "category": "Catégorie",
+    "allCategories": "Toutes",
+    "governorate": "Gouvernorat",
+    "allGovernorates": "Tous",
+    "sort": "Trier par",
+    "sorts": { "newest": "Plus récents", "price_asc": "Prix croissant", "price_desc": "Prix décroissant" },
+    "empty": "Aucun produit ne correspond à votre recherche.",
+    "soldOut": "Épuisé",
+    "verified": "Identité vérifiée"
+  },
+  "product": {
+    "perUnit": "{{price}} / {{unit}}",
+    "available": "Disponible : {{quantity}} {{unit}}",
+    "minOrder": "Commande minimale : {{quantity}} {{unit}}",
+    "seller": "Vendeur",
+    "batch": "Lot de traçabilité : {{code}}",
+    "loginToOrder": "Connectez-vous pour commander",
+    "yourProduct": "C’est votre produit.",
+    "order": {
+      "title": "Commander",
+      "quantity": "Quantité ({{unit}})",
+      "delivery": "Mode de remise",
+      "note": "Message pour le vendeur (facultatif)",
+      "estimate": "Total estimé : {{total}}",
+      "info": "Le vendeur doit accepter votre commande. Le prix final est calculé par le serveur.",
+      "submit": "Envoyer la commande",
+      "submitting": "Envoi…"
+    }
+  },
+  "myProducts": {
+    "title": "Mes produits",
+    "new": "Ajouter un produit",
+    "empty": "Vous n’avez pas encore de produit.",
+    "edit": "Modifier",
+    "pause": "Mettre en pause",
+    "activate": "Réactiver",
+    "remove": "Supprimer",
+    "confirmRemove": "Supprimer ce produit ? Il ne sera plus visible.",
+    "stock": "Stock : {{quantity}} {{unit}}"
+  },
+  "productForm": {
+    "createTitle": "Nouveau produit",
+    "editTitle": "Modifier le produit",
+    "title": "Titre",
+    "description": "Description",
+    "category": "Catégorie",
+    "choose": "Choisir…",
+    "price": "Prix par unité (TND)",
+    "priceHint": "Par exemple 4,500",
+    "unit": "Unité",
+    "quantity": "Quantité disponible",
+    "minOrder": "Commande minimale (facultatif)",
+    "governorate": "Gouvernorat",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "cancel": "Annuler"
+  },
+  "orders": {
+    "title": "Commandes",
+    "asBuyer": "Mes achats",
+    "asSeller": "Mes ventes",
+    "empty": "Aucune commande.",
+    "with": "Avec {{name}}"
+  },
+  "order": {
+    "title": "Commande {{code}}",
+    "product": "Produit",
+    "quantity": "Quantité",
+    "unitPrice": "Prix unitaire",
+    "total": "Total",
+    "delivery": "Mode de remise",
+    "buyerNote": "Message de l’acheteur",
+    "buyer": "Acheteur",
+    "seller": "Vendeur",
+    "contact": "Téléphone",
+    "phoneAfterAccept": "Le numéro de téléphone est partagé après l’acceptation de la commande.",
+    "counterOffer": "Contre-proposition du vendeur : {{quantity}} {{unit}} à {{price}} l’unité.",
+    "counterOfferMessage": "Message : {{message}}",
+    "reason": "Motif (facultatif)",
+    "history": "Historique",
+    "by": { "buyer": "l’acheteur", "seller": "le vendeur" },
+    "actions": {
+      "accept": "Accepter",
+      "reject": "Refuser",
+      "counterOffer": "Contre-proposition",
+      "prepare": "Marquer en préparation",
+      "dispatch": "Marquer comme expédiée",
+      "cancel": "Annuler la commande",
+      "confirmDelivery": "Confirmer la réception",
+      "newCode": "Générer un nouveau code"
+    },
+    "counter": {
+      "quantity": "Quantité proposée (facultatif)",
+      "price": "Prix unitaire proposé en TND (facultatif)",
+      "message": "Message (facultatif)",
+      "send": "Envoyer la contre-proposition"
+    },
+    "deliveryCode": {
+      "title": "Code de livraison",
+      "intro": "Montrez ce QR code ou ce code à l’acheteur lors de la remise. Il ne sera plus affiché après avoir quitté cette page.",
+      "expires": "Valable jusqu’au {{date}}",
+      "qrAlt": "QR code de livraison",
+      "buyerLabel": "Code de livraison",
+      "buyerHelp": "Saisissez le code donné par le vendeur, ou scannez son QR code avec votre téléphone."
+    }
+  },
+  "errors": {
+    "INSUFFICIENT_STOCK": "Le stock est insuffisant pour cette quantité.",
+    "BELOW_MINIMUM": "La quantité est inférieure au minimum de commande.",
+    "ORDER_ALREADY_OPEN": "Vous avez déjà une commande en cours pour ce produit.",
+    "OWN_PRODUCT": "Vous ne pouvez pas commander votre propre produit.",
+    "INVALID_TRANSITION": "Cette action n’est plus possible pour cette commande.",
+    "ORDER_CHANGED": "La commande vient d’être modifiée. Rechargez la page.",
+    "INVALID_DELIVERY_TOKEN": "Code de livraison invalide ou expiré.",
+    "FORBIDDEN": "Vous n’avez pas le droit de faire cela.",
+    "NOT_FOUND": "Élément introuvable.",
+    "INVALID_QUANTITY": "Indiquez une quantité valide.",
+    "INVALID_PRICE": "Indiquez un prix valide.",
+    "INVALID_BATCH": "Lot de traçabilité introuvable."
+  }
+}

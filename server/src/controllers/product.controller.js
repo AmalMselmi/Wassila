@@ -28,3 +28,8 @@ export async function remove(req, res) {
   await productService.removeProduct(req.user, req.validated.params.id);
   return res.status(204).end();
 }
+
+export async function getMine(req, res) {
+  const product = await productService.getMyProduct(req.user, req.validated.params.id);
+  return sendSuccess(res, { product });
+}

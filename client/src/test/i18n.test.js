@@ -1,9 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import i18n from '../i18n.js';
-import fr from '../locales/fr.json';
-import ar from '../locales/ar.json';
+import i18n, { translations } from '../i18n.js';
 
-// Lists every translation as { "nav.home": "Accueil", ... }.
+// Lists every translation as [["nav.home", "Accueil"], ...].
 function flatten(object, prefix = '') {
   return Object.entries(object).flatMap(([key, value]) =>
     typeof value === 'object' && value !== null
@@ -15,8 +13,8 @@ function flatten(object, prefix = '') {
 const placeholders = (text) => (text.match(/\{\{\w+\}\}/g) ?? []).sort();
 
 describe('translations', () => {
-  const frEntries = flatten(fr);
-  const arEntries = flatten(ar);
+  const frEntries = flatten(translations.fr);
+  const arEntries = flatten(translations.ar);
 
   it('French and Arabic have exactly the same keys', () => {
     expect(arEntries.map(([key]) => key).sort()).toEqual(frEntries.map(([key]) => key).sort());

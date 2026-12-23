@@ -1,0 +1,1 @@
+export const imageUrl = (id, thumb = false) => `/api/v1/uploads/images/${id}${thumb ? '.thumb' : ''}.webp`;

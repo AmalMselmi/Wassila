@@ -3,10 +3,17 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../hooks/useAuth.js';
 import LanguageSwitcher from './LanguageSwitcher.jsx';
 
+// Links for members and transporters (administrators moderate, they do not trade).
+const tradeLinks = [
+  ['/my-products', 'nav.myProducts'],
+  ['/orders', 'nav.orders'],
+];
+
 export default function Layout() {
   const { t } = useTranslation();
   const { status, user, logout } = useAuth();
   const navigate = useNavigate();
+  const isTrader = status === 'authenticated' && user?.role !== 'admin';
 
   async function handleLogout() {
     await logout();
@@ -24,6 +31,13 @@ export default function Layout() {
           <NavLink to="/" end>
             {t('nav.home')}
           </NavLink>
+          <NavLink to="/market">{t('nav.market')}</NavLink>
+          {isTrader &&
+            tradeLinks.map(([to, label]) => (
+              <NavLink key={to} to={to}>
+                {t(label)}
+              </NavLink>
+            ))}
           {status === 'authenticated' && <NavLink to="/account">{t('nav.account')}</NavLink>}
           {user?.role === 'admin' && <NavLink to="/admin">{t('nav.admin')}</NavLink>}
           {status === 'anonymous' && <NavLink to="/login">{t('nav.login')}</NavLink>}

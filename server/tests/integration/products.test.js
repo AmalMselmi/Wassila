@@ -283,3 +283,19 @@ test('a product can only be linked to the seller’s own traceability batch', as
   assert.equal(unlinked.status, 200);
   assert.equal(unlinked.body.data.product.batchCode, null);
 });
+
+
+test('a seller can load their own paused product for editing, but nobody else can', async () => {
+  const owner = await newSeller();
+  const other = await newSeller();
+  const product = await create(owner);
+  await patch(owner, product.id, { status: 'paused' });
+
+  const own = await api.get(`${URL}/mine/${product.id}`).set(bearer(owner.token));
+  assert.equal(own.status, 200);
+  assert.equal(own.body.data.product.status, 'paused');
+
+  assert.equal((await api.get(`${URL}/mine/${product.id}`).set(bearer(other.token))).status, 404);
+  assert.equal((await api.get(`${URL}/mine/${product.id}`)).status, 401);
+  assert.equal((await api.get(`${URL}/mine/not-an-id`).set(bearer(owner.token))).status, 400);
+});
