@@ -1,0 +1,18 @@
+{
+  "images": {
+    "title": "Photos",
+    "help": "JPEG, PNG ou WebP, 3 Mo maximum, 5 photos au plus.",
+    "empty": "Aucune photo pour le moment.",
+    "add": "Ajouter une photo",
+    "uploading": "Envoi de la photo…",
+    "remove": "Supprimer la photo",
+    "full": "Vous avez atteint le maximum de 5 photos."
+  },
+  "errors": {
+    "INVALID_IMAGE": "Ce fichier n’est pas une image JPEG, PNG ou WebP valide.",
+    "FILE_TOO_LARGE": "La photo dépasse 3 Mo.",
+    "TOO_MANY_IMAGES": "Un produit peut avoir au plus 5 photos.",
+    "NO_FILE": "Aucun fichier envoyé.",
+    "INVALID_UPLOAD": "L’envoi du fichier a échoué."
+  }
+}

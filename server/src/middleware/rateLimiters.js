@@ -21,3 +21,4 @@ export const loginLimiter = createLimiter(RATE_LIMITS.login);
 export const otpLimiter = createLimiter(RATE_LIMITS.otp);
 export const refreshLimiter = createLimiter(RATE_LIMITS.refresh);
 export const sensitiveLimiter = createLimiter(RATE_LIMITS.sensitive);
+export const uploadLimiter = createLimiter(RATE_LIMITS.upload);

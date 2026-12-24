@@ -56,3 +56,15 @@ the API, and cannot delete themselves through the self-service endpoint.
 - Tests for XSS payloads in the forum, IDOR on orders, trips and documents, and malicious uploads (Phase 5).
 - AI security: prompt-injection defences, quotas, private-data rules (Phase 6).
 - Dependency scanning and security checks in CI, non-root production images, HTTPS (Phase 7).
+
+## Marketplace and uploads (Phase 5)
+
+| Area | Control | Tested in |
+|---|---|---|
+| Products | Strict schemas (no `seller`, `status` or unknown fields), seller taken from the login, owner-only edits answered with 404, administrators cannot trade | `products.test.js` |
+| Orders | State machine with a per-actor table, price taken from the product, transactional stock reservation, simultaneous accepts cannot oversell, phone numbers shared only after acceptance | `orders.test.js`, `orderTransitions.test.js` |
+| Delivery | Random single-use code stored as a hash, expiring, usable only by the authenticated buyer of that order, failures audited | `orders.test.js` |
+| Image upload | Owner only, 3 MB limit, real type from file content (not name), full decode, pixel limit, re-encoding to WebP (removes metadata), random names, 5-photo limit enforced atomically, upload rate limit | `images.test.js` |
+| Image serving | Strict file-name pattern (no path traversal), fixed content type, `nosniff`, immutable caching | `images.test.js` |
+
+Limits: photos are public by their random name, stay on the server disk (a persistent volume is needed in production), and deleted products keep their files until the photo is deleted. A seller restocking at the exact moment an order is accepted could overwrite the stock count (rare).

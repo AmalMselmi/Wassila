@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Alert from '../../components/common/Alert.jsx';
+import ProductImages from './ProductImages.jsx';
 import FormField from '../../components/forms/FormField.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
 import { createProduct, fetchMyProduct, updateProduct } from '../../services/products.js';
@@ -192,8 +193,7 @@ export default function ProductFormPage() {
           </Link>
         </div>
       </form>
-
-      {/* Images are added here in Part 5.4 */}
+{isEdit && state.product && <ProductImages productId={id} initialImages={state.product.images} />}
     </section>
   );
 }
