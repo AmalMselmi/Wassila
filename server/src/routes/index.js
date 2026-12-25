@@ -8,6 +8,7 @@ import productsRoutes from './products.routes.js';
 import ordersRoutes from './orders.routes.js';
 import demandsRoutes from './demands.routes.js';
 import batchesRoutes from './batches.routes.js';
+import harvestsRoutes from './harvests.routes.js';
 import uploadsRoutes from './uploads.routes.js';
 
 const router = Router();
@@ -21,6 +22,7 @@ router.use('/products', productsRoutes);
 router.use('/orders', ordersRoutes);
 router.use('/demands', demandsRoutes);
 router.use('/batches', batchesRoutes);
+router.use('/harvests', harvestsRoutes);
 router.use('/uploads', uploadsRoutes);
 
 export default router;

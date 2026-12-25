@@ -25,6 +25,9 @@ import TracePage from '../features/traceability/TracePage.jsx';
 import BatchesPage from '../features/traceability/BatchesPage.jsx';
 import BatchFormPage from '../features/traceability/BatchFormPage.jsx';
 import BatchPage from '../features/traceability/BatchPage.jsx';
+import HarvestsPage from '../features/harvests/HarvestsPage.jsx';
+import HarvestFormPage from '../features/harvests/HarvestFormPage.jsx';
+import HarvestPage from '../features/harvests/HarvestPage.jsx';
 
 export default function AppRoutes() {
   return (
@@ -42,6 +45,10 @@ export default function AppRoutes() {
         <Route path="batches/new" element={<BatchFormPage />} />
         <Route path="batches/:id" element={<BatchPage />} />
         <Route path="batches/:id/edit" element={<BatchFormPage />} />
+        <Route path="harvests" element={<HarvestsPage />} />
+        <Route path="harvests/new" element={<HarvestFormPage />} />
+        <Route path="harvests/:id" element={<HarvestPage />} />
+        <Route path="harvests/:id/edit" element={<HarvestFormPage />} />
         {/* Only for visitors who are not signed in */}
         <Route element={<PublicOnly />}>
           <Route path="register" element={<RegisterPage />} />
@@ -68,6 +75,10 @@ export default function AppRoutes() {
             <Route path="batches/new" element={<BatchFormPage />} />
             <Route path="batches/:id" element={<BatchPage />} />
             <Route path="batches/:id/edit" element={<BatchFormPage />} />
+            <Route path="harvests" element={<HarvestsPage />} />
+            <Route path="harvests/new" element={<HarvestFormPage />} />
+            <Route path="harvests/:id" element={<HarvestPage />} />
+            <Route path="harvests/:id/edit" element={<HarvestFormPage />} />
           </Route>
 
           {/* Only for administrators (the server checks this too) */}

@@ -92,3 +92,15 @@ Limits: accepting an offer does not create an order, so the parties settle direc
 | Public page | Only declared data, no internal ids or private data, hidden when the producer is suspended or deleted, rate-limited lookups, notice that a QR code does not prove quality | `batches.test.js`, `traceability.test.jsx` |
 
 Limits: the page shows what the producer declared and the platform does not verify it; the history is append-only at the application level (database-level protection is planned for Phase 7); batch photos are not supported yet.
+
+
+## Harvests (Phase 5)
+
+| Area | Control | Tested in |
+|---|---|---|
+| Announcements | Strict schemas (no organizer, participants, status or start time from outside), start must be a real future date within a year, administrators excluded | `harvests.test.js` |
+| Joining | One conditional update decides "open, in the future, not the organizer, not already joined, a place left": two people cannot take the last place | `harvests.test.js` |
+| Organizer actions | Edit, cancel and complete answer 404 to anyone else; helpers cannot be reduced below the number of participants | `harvests.test.js` |
+| Privacy | Only the organizer sees participant names; no phone numbers are shared by this module | `harvests.test.js` |
+
+Limits: coordination between organizer and helpers happens outside the platform until notifications exist (Part 5.11); a harvest whose date has passed stays "open" in the database until the organizer completes or cancels it.
