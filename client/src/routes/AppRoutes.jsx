@@ -21,6 +21,10 @@ import OrderPage from '../features/orders/OrderPage.jsx';
 import DemandsPage from '../features/groupsales/DemandsPage.jsx';
 import DemandFormPage from '../features/groupsales/DemandFormPage.jsx';
 import DemandPage from '../features/groupsales/DemandPage.jsx';
+import TracePage from '../features/traceability/TracePage.jsx';
+import BatchesPage from '../features/traceability/BatchesPage.jsx';
+import BatchFormPage from '../features/traceability/BatchFormPage.jsx';
+import BatchPage from '../features/traceability/BatchPage.jsx';
 
 export default function AppRoutes() {
   return (
@@ -32,7 +36,12 @@ export default function AppRoutes() {
         {/* Public: anyone can browse the market */}
         <Route path="market" element={<MarketPage />} />
         <Route path="market/:id" element={<ProductPage />} />
-
+        <Route path="trace" element={<TracePage />} />
+        <Route path="trace/:code" element={<TracePage />} />
+        <Route path="batches" element={<BatchesPage />} />
+        <Route path="batches/new" element={<BatchFormPage />} />
+        <Route path="batches/:id" element={<BatchPage />} />
+        <Route path="batches/:id/edit" element={<BatchFormPage />} />
         {/* Only for visitors who are not signed in */}
         <Route element={<PublicOnly />}>
           <Route path="register" element={<RegisterPage />} />
@@ -55,6 +64,10 @@ export default function AppRoutes() {
             <Route path="group-sales" element={<DemandsPage />} />
             <Route path="group-sales/new" element={<DemandFormPage />} />
             <Route path="group-sales/:id" element={<DemandPage />} />
+            <Route path="batches" element={<BatchesPage />} />
+            <Route path="batches/new" element={<BatchFormPage />} />
+            <Route path="batches/:id" element={<BatchPage />} />
+            <Route path="batches/:id/edit" element={<BatchFormPage />} />
           </Route>
 
           {/* Only for administrators (the server checks this too) */}

@@ -1,0 +1,96 @@
+{
+  "nav": { "batches": "Mes lots", "trace": "Vérifier un lot" },
+  "batchStatus": { "active": "Actif", "archived": "Archivé" },
+  "productionMethods": {
+    "traditional": "Traditionnelle",
+    "conventional": "Conventionnelle",
+    "organic_claimed": "Bio (déclaré par le producteur)",
+    "unspecified": "Non précisée"
+  },
+  "eventTypes": {
+    "batch_created": "Lot créé",
+    "batch_edited": "Informations modifiées",
+    "storage": "Stockage",
+    "processing": "Transformation",
+    "packaging": "Conditionnement",
+    "self_declared_check": "Contrôle déclaré par le producteur",
+    "transport_handover": "Remise au transport",
+    "listed_for_sale": "Mise en vente",
+    "note": "Remarque"
+  },
+  "batchFields": {
+    "productName": "Produit",
+    "category": "Catégorie",
+    "harvestDate": "Date de récolte",
+    "status": "Statut",
+    "origin": { "governorate": "Gouvernorat d’origine", "locality": "Localité" },
+    "quantity": { "amount": "Quantité", "unit": "Unité" },
+    "production": { "method": "Méthode de production", "practices": "Pratiques" }
+  },
+  "batches": {
+    "title": "Mes lots",
+    "intro": "Un lot regroupe des produits récoltés dans les mêmes conditions. Chaque lot a un QR code qui ouvre sa page publique.",
+    "new": "Créer un lot",
+    "empty": "Vous n’avez pas encore de lot.",
+    "code": "Code : {{code}}",
+    "harvestedOn": "Récolté le {{date}}",
+    "changedFields": "Champs modifiés : {{fields}}",
+    "form": {
+      "createTitle": "Nouveau lot",
+      "editTitle": "Modifier le lot",
+      "productName": "Produit",
+      "category": "Catégorie",
+      "choose": "Choisir…",
+      "governorate": "Gouvernorat d’origine",
+      "locality": "Localité (facultatif)",
+      "harvestDate": "Date de récolte",
+      "pastDate": "La date de récolte ne peut pas être dans le futur.",
+      "amount": "Quantité récoltée",
+      "unit": "Unité",
+      "method": "Méthode de production (déclarée)",
+      "practices": "Pratiques (facultatif)",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "cancel": "Annuler"
+    },
+    "detail": {
+      "origin": "Origine",
+      "harvest": "Récolte",
+      "quantity": "Quantité",
+      "production": "Production",
+      "edit": "Modifier",
+      "archive": "Archiver le lot",
+      "reactivate": "Réactiver le lot",
+      "archivedInfo": "Ce lot est archivé : il reste consultable mais ne peut plus être modifié.",
+      "history": "Historique",
+      "qrTitle": "QR code du lot",
+      "qrAlt": "QR code de la page publique du lot",
+      "qrHelp": "Placez ce QR code sur vos emballages. Il ouvre la page publique du lot, qui affiche ce que vous avez déclaré.",
+      "publicPage": "Ouvrir la page publique",
+      "addEvent": "Ajouter une étape",
+      "eventType": "Type d’étape",
+      "description": "Description",
+      "date": "Date (facultatif)",
+      "submit": "Ajouter",
+      "submitting": "Ajout…"
+    }
+  },
+  "trace": {
+    "title": "Vérifier un lot",
+    "intro": "Entrez le code imprimé sous le QR code du lot.",
+    "codeLabel": "Code du lot",
+    "lookup": "Consulter",
+    "invalidCode": "Le code contient 10 caractères (lettres et chiffres).",
+    "notice": "Ce code identifie un lot. Il ne prouve ni la qualité, ni l’origine biologique, ni la sécurité alimentaire. Ces informations sont déclarées par le producteur et ne sont pas vérifiées par Wassila.",
+    "product": "Produit",
+    "origin": "Origine",
+    "harvestDate": "Date de récolte",
+    "quantity": "Quantité",
+    "production": "Production (déclarée)",
+    "producer": "Producteur",
+    "history": "Historique du lot"
+  },
+  "errors": {
+    "BATCH_ARCHIVED": "Ce lot est archivé. Réactivez-le d’abord."
+  }
+}

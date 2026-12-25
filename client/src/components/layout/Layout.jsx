@@ -8,6 +8,7 @@ const tradeLinks = [
   ['/my-products', 'nav.myProducts'],
   ['/orders', 'nav.orders'],
   ['/group-sales', 'nav.groupSales'],
+  ['/batches', 'nav.batches'],
 ];
 
 export default function Layout() {
@@ -33,6 +34,7 @@ export default function Layout() {
             {t('nav.home')}
           </NavLink>
           <NavLink to="/market">{t('nav.market')}</NavLink>
+          <NavLink to="/trace">{t('nav.trace')}</NavLink>
           {isTrader &&
             tradeLinks.map(([to, label]) => (
               <NavLink key={to} to={to}>

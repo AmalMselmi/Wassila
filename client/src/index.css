@@ -495,3 +495,31 @@ progress {
   height: 0.6rem;
   accent-color: var(--brand);
 }
+
+/* ---- Traceability timeline ---- */
+.timeline {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-inline-start: 2px solid var(--line);
+}
+
+.timeline li {
+  position: relative;
+  padding: 0 0.75rem 1rem;
+}
+
+.timeline li::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0.45rem;
+  inset-inline-start: -0.4rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.timeline p {
+  margin: 0.25rem 0 0;
+}

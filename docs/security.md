@@ -81,3 +81,14 @@ Limits: photos are public by their random name, stay on the server disk (a persi
 | Object access | An offer id from another need is refused (404); closed or expired needs are hidden from members who took no part | `demands.test.js` |
 
 Limits: accepting an offer does not create an order, so the parties settle directly; expiry is evaluated when a need is read (no background job), so an expired need stays "open" in the database until someone closes it.
+
+
+## Traceability (Phase 5)
+
+| Area | Control | Tested in |
+|---|---|---|
+| Batches | Strict schemas (no code, producer, revision or status from outside), producer-only access answered with 404, administrators excluded, no certification value exists | `batches.test.js` |
+| History | Append-only (no API route, and the model refuses updates and deletes), system entries cannot be forged, every edit leaves a visible entry naming the changed fields without their values | `batches.test.js` |
+| Public page | Only declared data, no internal ids or private data, hidden when the producer is suspended or deleted, rate-limited lookups, notice that a QR code does not prove quality | `batches.test.js`, `traceability.test.jsx` |
+
+Limits: the page shows what the producer declared and the platform does not verify it; the history is append-only at the application level (database-level protection is planned for Phase 7); batch photos are not supported yet.
