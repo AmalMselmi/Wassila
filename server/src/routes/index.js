@@ -12,6 +12,7 @@ import harvestsRoutes from './harvests.routes.js';
 import tripsRoutes from './trips.routes.js';
 import tripRequestsRoutes from './tripRequests.routes.js';
 import safetyRoutes from './safety.routes.js';
+import communityRoutes from './community.routes.js';
 import uploadsRoutes from './uploads.routes.js';
 
 const router = Router();
@@ -29,6 +30,7 @@ router.use('/harvests', harvestsRoutes);
 router.use('/trips', tripsRoutes);
 router.use('/trip-requests', tripRequestsRoutes);
 router.use('/safety', safetyRoutes);
+router.use('/community', communityRoutes);
 router.use('/uploads', uploadsRoutes);
 
 export default router;

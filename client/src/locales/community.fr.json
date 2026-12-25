@@ -1,0 +1,76 @@
+{
+  "nav": { "community": "Communauté" },
+  "forumCategories": {
+    "general": "Général",
+    "olive": "Olivier",
+    "dates": "Dattes",
+    "fruit-trees": "Arbres fruitiers",
+    "vegetables": "Légumes",
+    "irrigation-soil": "Irrigation et sol",
+    "pests-diseases": "Ravageurs et maladies",
+    "marketing": "Vente",
+    "handicrafts": "Artisanat",
+    "transport": "Transport",
+    "questions": "Questions"
+  },
+  "reportReasons": {
+    "spam": "Publicité ou spam",
+    "harassment": "Harcèlement",
+    "misinformation": "Fausse information",
+    "inappropriate": "Contenu inapproprié",
+    "dangerous": "Conseil dangereux",
+    "other": "Autre"
+  },
+  "community": {
+    "title": "Communauté",
+    "intro": "Échangez des conseils et des questions avec les autres membres.",
+    "new": "Publier",
+    "searchLabel": "Rechercher dans les publications",
+    "search": "Rechercher",
+    "category": "Catégorie",
+    "allCategories": "Toutes",
+    "sort": "Trier par",
+    "sorts": { "newest": "Plus récentes", "popular": "Plus aimées" },
+    "empty": "Aucune publication pour le moment.",
+    "likes": "J’aime : {{total}}",
+    "comments": "Commentaires : {{total}}",
+    "readMore": "Lire la suite",
+    "form": {
+      "createTitle": "Nouvelle publication",
+      "editTitle": "Modifier la publication",
+      "title": "Titre",
+      "body": "Texte",
+      "category": "Catégorie",
+      "tags": "Mots-clés (séparés par des virgules, 5 au plus)",
+      "plainText": "Le texte est affiché tel quel : la mise en forme et le HTML ne sont pas interprétés.",
+      "save": "Publier",
+      "saving": "Publication…",
+      "cancel": "Annuler"
+    },
+    "post": {
+      "like": "J’aime",
+      "unlike": "Je n’aime plus",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "confirmDelete": "Supprimer cette publication ?",
+      "edited": "modifié",
+      "commentsTitle": "Commentaires",
+      "noComments": "Aucun commentaire.",
+      "write": "Écrire un commentaire",
+      "send": "Commenter",
+      "sending": "Envoi…",
+      "deleteComment": "Supprimer le commentaire",
+      "confirmDeleteComment": "Supprimer ce commentaire ?",
+      "report": "Signaler",
+      "reportTitle": "Signaler ce contenu",
+      "reportReason": "Motif",
+      "reportDetails": "Précisions (facultatif)",
+      "reportSend": "Envoyer le signalement",
+      "reported": "Merci, votre signalement a été envoyé."
+    }
+  },
+  "errors": {
+    "OWN_CONTENT": "Vous ne pouvez pas signaler votre propre contenu.",
+    "ALREADY_REPORTED": "Vous avez déjà signalé ce contenu."
+  }
+}

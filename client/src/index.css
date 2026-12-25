@@ -542,3 +542,11 @@ fieldset {
   border: 1px solid var(--line);
   border-radius: 0.5rem;
 }
+
+
+/* ---- Forum text keeps line breaks (still plain text) ---- */
+.preserve {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+

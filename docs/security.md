@@ -124,3 +124,15 @@ Limits: no SMS provider is connected, so trusted contacts receive SMS only once 
 ## Mobility screens (Phase 5)
 
 The interface only shows actions the API allows (the server enforces every rule). The SOS screen states that it does not alert emergency services and guarantees no response, and reports exactly what was sent, failed, or not sent because SMS is not configured. A position is attached only when the user ticks the box for that alert, and live location sharing only updates while the page stays open and the browser permission is granted. The public location page shows the last position only, refreshes automatically, and stops working when the share is revoked or expires.
+
+
+## Community forum (Phase 5)
+
+| Area | Control | Tested in |
+|---|---|---|
+| Content | Plain text only: stored and returned unchanged, displayed as text (React escapes it), strict schemas, no author, status or counter from outside, length limits | `community.test.js`, `community.test.jsx` |
+| Ownership | Only the author edits or deletes (404 for others, administrators moderate through the admin module); deletion is soft | `community.test.js` |
+| Counters | Likes are unique per person (database index), likes and comment counts change in the same transaction as the action | `community.test.js` |
+| Reports | One per reporter and item, never your own content, only published content, spam rate limit | `community.test.js` |
+
+Limits: no post photos yet; administrators hide or restore content through the admin module (Part 5.12), not yet through screens; comment editing exists in the API but not in the screens.

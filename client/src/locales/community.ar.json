@@ -1,0 +1,76 @@
+{
+  "nav": { "community": "المجتمع" },
+  "forumCategories": {
+    "general": "عام",
+    "olive": "الزيتون",
+    "dates": "التمور",
+    "fruit-trees": "أشجار مثمرة",
+    "vegetables": "خضر",
+    "irrigation-soil": "الري والتربة",
+    "pests-diseases": "الآفات والأمراض",
+    "marketing": "البيع",
+    "handicrafts": "حرف يدوية",
+    "transport": "النقل",
+    "questions": "أسئلة"
+  },
+  "reportReasons": {
+    "spam": "إشهار أو رسائل مزعجة",
+    "harassment": "تحرش",
+    "misinformation": "معلومة خاطئة",
+    "inappropriate": "محتوى غير لائق",
+    "dangerous": "نصيحة خطيرة",
+    "other": "أخرى"
+  },
+  "community": {
+    "title": "المجتمع",
+    "intro": "تبادلوا النصائح والأسئلة مع بقية الأعضاء.",
+    "new": "نشر",
+    "searchLabel": "البحث في المنشورات",
+    "search": "بحث",
+    "category": "الصنف",
+    "allCategories": "الكل",
+    "sort": "الترتيب",
+    "sorts": { "newest": "الأحدث", "popular": "الأكثر إعجابا" },
+    "empty": "لا توجد منشورات حاليا.",
+    "likes": "الإعجابات: {{total}}",
+    "comments": "التعليقات: {{total}}",
+    "readMore": "اقرأ المزيد",
+    "form": {
+      "createTitle": "منشور جديد",
+      "editTitle": "تعديل المنشور",
+      "title": "العنوان",
+      "body": "النص",
+      "category": "الصنف",
+      "tags": "كلمات مفتاحية (مفصولة بفواصل، 5 على الأكثر)",
+      "plainText": "يُعرض النص كما هو: لا يتم تفسير التنسيق ولا لغة HTML.",
+      "save": "نشر",
+      "saving": "جارٍ النشر…",
+      "cancel": "إلغاء"
+    },
+    "post": {
+      "like": "أعجبني",
+      "unlike": "إلغاء الإعجاب",
+      "edit": "تعديل",
+      "delete": "حذف",
+      "confirmDelete": "حذف هذا المنشور؟",
+      "edited": "معدّل",
+      "commentsTitle": "التعليقات",
+      "noComments": "لا توجد تعليقات.",
+      "write": "اكتب تعليقا",
+      "send": "تعليق",
+      "sending": "جارٍ الإرسال…",
+      "deleteComment": "حذف التعليق",
+      "confirmDeleteComment": "حذف هذا التعليق؟",
+      "report": "إبلاغ",
+      "reportTitle": "الإبلاغ عن هذا المحتوى",
+      "reportReason": "السبب",
+      "reportDetails": "توضيحات (اختياري)",
+      "reportSend": "إرسال البلاغ",
+      "reported": "شكرا، تم إرسال بلاغك."
+    }
+  },
+  "errors": {
+    "OWN_CONTENT": "لا يمكنك الإبلاغ عن محتواك الخاص.",
+    "ALREADY_REPORTED": "لقد أبلغت عن هذا المحتوى مسبقا."
+  }
+}
