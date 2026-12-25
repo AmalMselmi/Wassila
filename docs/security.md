@@ -104,3 +104,18 @@ Limits: the page shows what the producer declared and the platform does not veri
 | Privacy | Only the organizer sees participant names; no phone numbers are shared by this module | `harvests.test.js` |
 
 Limits: coordination between organizer and helpers happens outside the platform until notifications exist (Part 5.11); a harvest whose date has passed stays "open" in the database until the organizer completes or cancels it.
+
+
+## Mobility (Phase 5)
+
+| Area | Control | Tested in |
+|---|---|---|
+| Trips | Strict schemas (no capacity left, status or transporter from outside), capacity and time fixed after publication, women-only only for transporters who declared being women | `trips.test.js` |
+| Requests | Transactional acceptance with conditional capacity decrement: simultaneous accepts cannot oversell; capacity restored on cancellation; women-only seats limited to women | `trips.test.js` |
+| Privacy | Phone numbers and the vehicle plate shared only after acceptance and only between the two parties; never in lists | `trips.test.js` |
+| Confirmation | Two separate confirmations by the authenticated passenger and transporter of that exact request, opened 3 hours before departure; the QR link alone proves nothing (strangers get 404) | `trips.test.js` |
+| Location sharing | Opt-in per trip, 1 to 12 hours, latest point only, random link token stored as a hash, one active share per trip, revocable, expires automatically, never public | `safety.test.js` |
+| SOS | Delivery reported as it really was (sent, failed, not configured), location only when sent with the alert, contact numbers never returned, audited | `safety.test.js` |
+| Reports and ratings | Participants only, reported person must be a participant, ratings only after a completed and confirmed trip, once each | `safety.test.js`, `trips.test.js` |
+
+Limits: no SMS provider is connected, so trusted contacts receive SMS only once one is configured (until then the user shares the location link themselves); SOS does not guarantee any response and depends on the phone's network and permissions; the QR link is an identifier, so anyone with the link can see the request page's login prompt but nothing else; administrators handle SOS alerts, reports and trip cancellations in Part 5.12.

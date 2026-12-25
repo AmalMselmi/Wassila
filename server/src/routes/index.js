@@ -9,6 +9,9 @@ import ordersRoutes from './orders.routes.js';
 import demandsRoutes from './demands.routes.js';
 import batchesRoutes from './batches.routes.js';
 import harvestsRoutes from './harvests.routes.js';
+import tripsRoutes from './trips.routes.js';
+import tripRequestsRoutes from './tripRequests.routes.js';
+import safetyRoutes from './safety.routes.js';
 import uploadsRoutes from './uploads.routes.js';
 
 const router = Router();
@@ -23,6 +26,9 @@ router.use('/orders', ordersRoutes);
 router.use('/demands', demandsRoutes);
 router.use('/batches', batchesRoutes);
 router.use('/harvests', harvestsRoutes);
+router.use('/trips', tripsRoutes);
+router.use('/trip-requests', tripRequestsRoutes);
+router.use('/safety', safetyRoutes);
 router.use('/uploads', uploadsRoutes);
 
 export default router;

@@ -45,4 +45,5 @@ export const RATE_LIMITS = Object.freeze({
   sensitive: { windowMs: 15 * MINUTE, limit: 10 },
   upload: { windowMs: 15 * MINUTE, limit: 30 },
   lookup: { windowMs: 15 * MINUTE, limit: 60 },
+  location: { windowMs: 15 * MINUTE, limit: 300 },
 });

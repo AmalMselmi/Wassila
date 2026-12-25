@@ -23,3 +23,4 @@ export const refreshLimiter = createLimiter(RATE_LIMITS.refresh);
 export const sensitiveLimiter = createLimiter(RATE_LIMITS.sensitive);
 export const uploadLimiter = createLimiter(RATE_LIMITS.upload);
 export const lookupLimiter = createLimiter(RATE_LIMITS.lookup);
+export const locationLimiter = createLimiter(RATE_LIMITS.location);
