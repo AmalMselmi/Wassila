@@ -1,0 +1,71 @@
+{
+  "nav": { "groupSales": "Ventes groupées" },
+  "demandStatus": {
+    "open": "Ouverte",
+    "fulfilled": "Complète",
+    "closed": "Fermée",
+    "expired": "Expirée"
+  },
+  "contributionStatus": {
+    "offered": "Proposée",
+    "accepted": "Acceptée",
+    "rejected": "Refusée",
+    "withdrawn": "Retirée"
+  },
+  "groupSales": {
+    "title": "Ventes groupées",
+    "intro": "Un acheteur publie un besoin, plusieurs producteurs proposent leurs quantités.",
+    "open": "Besoins ouverts",
+    "mine": "Mes besoins",
+    "new": "Publier un besoin",
+    "empty": "Aucun besoin pour le moment.",
+    "progress": "{{committed}} sur {{needed}} {{unit}} réunis",
+    "neededBy": "Avant le {{date}}",
+    "maxPrice": "Prix maximum : {{price}} / {{unit}}",
+    "by": "Par {{name}}",
+    "form": {
+      "title": "Nouveau besoin",
+      "name": "Titre",
+      "description": "Description (facultatif)",
+      "productName": "Produit recherché",
+      "category": "Catégorie",
+      "choose": "Choisir…",
+      "amount": "Quantité recherchée",
+      "unit": "Unité",
+      "maxPrice": "Prix maximum par unité en TND (facultatif)",
+      "governorate": "Gouvernorat",
+      "neededBy": "Date limite",
+      "submit": "Publier",
+      "submitting": "Publication…"
+    },
+    "detail": {
+      "close": "Fermer ce besoin",
+      "offers": "Offres reçues",
+      "noOffers": "Aucune offre pour le moment.",
+      "offer": "{{quantity}} {{unit}} à {{price}} / {{unit}}",
+      "accept": "Accepter",
+      "reject": "Refuser",
+      "contact": "Téléphone",
+      "yourOffer": "Votre offre",
+      "makeOffer": "Faire une offre",
+      "updateOffer": "Modifier mon offre",
+      "quantity": "Quantité proposée ({{unit}})",
+      "price": "Prix par unité en TND",
+      "note": "Message (facultatif)",
+      "sending": "Envoi…",
+      "withdraw": "Retirer mon offre",
+      "buyerPhone": "Téléphone de l’acheteur",
+      "decided": "Cette offre a été traitée par l’acheteur."
+    }
+  },
+  "errors": {
+    "OWN_DEMAND": "Vous ne pouvez pas répondre à votre propre besoin.",
+    "DEMAND_CLOSED": "Ce besoin n’est plus ouvert.",
+    "EXCEEDS_REMAINING": "La quantité dépasse ce qui est encore recherché.",
+    "PRICE_TOO_HIGH": "Votre prix dépasse le maximum de l’acheteur.",
+    "CONTRIBUTION_FINAL": "Cette offre a déjà été traitée.",
+    "CONTRIBUTION_EXISTS": "Vous avez déjà fait une offre.",
+    "INVALID_STATE": "Cette action n’est plus possible.",
+    "INVALID_DATE": "Choisissez une date future (dans l’année)."
+  }
+}

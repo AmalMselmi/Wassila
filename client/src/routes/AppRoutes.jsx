@@ -18,6 +18,9 @@ import MyProductsPage from '../features/market/MyProductsPage.jsx';
 import ProductFormPage from '../features/market/ProductFormPage.jsx';
 import OrdersPage from '../features/orders/OrdersPage.jsx';
 import OrderPage from '../features/orders/OrderPage.jsx';
+import DemandsPage from '../features/groupsales/DemandsPage.jsx';
+import DemandFormPage from '../features/groupsales/DemandFormPage.jsx';
+import DemandPage from '../features/groupsales/DemandPage.jsx';
 
 export default function AppRoutes() {
   return (
@@ -49,6 +52,9 @@ export default function AppRoutes() {
             <Route path="my-products/:id/edit" element={<ProductFormPage />} />
             <Route path="orders" element={<OrdersPage />} />
             <Route path="orders/:id" element={<OrderPage />} />
+            <Route path="group-sales" element={<DemandsPage />} />
+            <Route path="group-sales/new" element={<DemandFormPage />} />
+            <Route path="group-sales/:id" element={<DemandPage />} />
           </Route>
 
           {/* Only for administrators (the server checks this too) */}

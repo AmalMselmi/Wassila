@@ -7,6 +7,7 @@ import LanguageSwitcher from './LanguageSwitcher.jsx';
 const tradeLinks = [
   ['/my-products', 'nav.myProducts'],
   ['/orders', 'nav.orders'],
+  ['/group-sales', 'nav.groupSales'],
 ];
 
 export default function Layout() {

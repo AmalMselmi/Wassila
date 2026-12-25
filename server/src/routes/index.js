@@ -6,6 +6,7 @@ import adminRoutes from './admin.routes.js';
 import productImagesRoutes from './productImages.routes.js';
 import productsRoutes from './products.routes.js';
 import ordersRoutes from './orders.routes.js';
+import demandsRoutes from './demands.routes.js';
 import uploadsRoutes from './uploads.routes.js';
 
 const router = Router();
@@ -17,6 +18,7 @@ router.use('/admin', adminRoutes);
 router.use('/products', productImagesRoutes);
 router.use('/products', productsRoutes);
 router.use('/orders', ordersRoutes);
+router.use('/demands', demandsRoutes);
 router.use('/uploads', uploadsRoutes);
 
 export default router;

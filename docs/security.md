@@ -68,3 +68,16 @@ the API, and cannot delete themselves through the self-service endpoint.
 | Image serving | Strict file-name pattern (no path traversal), fixed content type, `nosniff`, immutable caching | `images.test.js` |
 
 Limits: photos are public by their random name, stay on the server disk (a persistent volume is needed in production), and deleted products keep their files until the photo is deleted. A seller restocking at the exact moment an order is accepted could overwrite the stock count (rare).
+
+
+## Group sales (Phase 5)
+
+| Area | Control | Tested in |
+|---|---|---|
+| Needs | Strict schemas, buyer taken from the login, no way to set status or committed quantity, date must be in the future and within a year, administrators excluded | `demands.test.js` |
+| Offers | One per producer, quantity limited to what is still missing, price limited to the buyer's maximum, producers cannot see each other's offers, decided offers are final | `demands.test.js` |
+| Accepting | Transaction with a conditional update: simultaneous accepts cannot exceed the quantity needed | `demands.test.js` |
+| Privacy | Phone numbers shared only between the buyer and a producer whose offer was accepted | `demands.test.js` |
+| Object access | An offer id from another need is refused (404); closed or expired needs are hidden from members who took no part | `demands.test.js` |
+
+Limits: accepting an offer does not create an order, so the parties settle directly; expiry is evaluated when a need is read (no background job), so an expired need stays "open" in the database until someone closes it.

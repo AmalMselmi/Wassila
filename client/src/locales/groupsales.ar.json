@@ -1,0 +1,71 @@
+{
+  "nav": { "groupSales": "البيوع الجماعية" },
+  "demandStatus": {
+    "open": "مفتوح",
+    "fulfilled": "مكتمل",
+    "closed": "مغلق",
+    "expired": "منتهي"
+  },
+  "contributionStatus": {
+    "offered": "مقترح",
+    "accepted": "مقبول",
+    "rejected": "مرفوض",
+    "withdrawn": "مسحوب"
+  },
+  "groupSales": {
+    "title": "البيوع الجماعية",
+    "intro": "ينشر المشتري حاجته، ويقترح عدة منتجين كمياتهم.",
+    "open": "الحاجيات المفتوحة",
+    "mine": "حاجياتي",
+    "new": "نشر حاجة",
+    "empty": "لا توجد حاجيات حاليا.",
+    "progress": "تم تجميع {{committed}} من {{needed}} {{unit}}",
+    "neededBy": "قبل {{date}}",
+    "maxPrice": "السعر الأقصى: {{price}} / {{unit}}",
+    "by": "من {{name}}",
+    "form": {
+      "title": "حاجة جديدة",
+      "name": "العنوان",
+      "description": "الوصف (اختياري)",
+      "productName": "المنتج المطلوب",
+      "category": "الصنف",
+      "choose": "اختر…",
+      "amount": "الكمية المطلوبة",
+      "unit": "الوحدة",
+      "maxPrice": "السعر الأقصى للوحدة بالدينار (اختياري)",
+      "governorate": "الولاية",
+      "neededBy": "آخر أجل",
+      "submit": "نشر",
+      "submitting": "جارٍ النشر…"
+    },
+    "detail": {
+      "close": "إغلاق هذه الحاجة",
+      "offers": "العروض المستلمة",
+      "noOffers": "لا توجد عروض حاليا.",
+      "offer": "{{quantity}} {{unit}} بسعر {{price}} / {{unit}}",
+      "accept": "قبول",
+      "reject": "رفض",
+      "contact": "الهاتف",
+      "yourOffer": "عرضك",
+      "makeOffer": "تقديم عرض",
+      "updateOffer": "تعديل عرضي",
+      "quantity": "الكمية المقترحة ({{unit}})",
+      "price": "سعر الوحدة بالدينار",
+      "note": "رسالة (اختياري)",
+      "sending": "جارٍ الإرسال…",
+      "withdraw": "سحب عرضي",
+      "buyerPhone": "هاتف المشتري",
+      "decided": "تمت معالجة هذا العرض من طرف المشتري."
+    }
+  },
+  "errors": {
+    "OWN_DEMAND": "لا يمكنك الرد على حاجتك الخاصة.",
+    "DEMAND_CLOSED": "هذه الحاجة لم تعد مفتوحة.",
+    "EXCEEDS_REMAINING": "الكمية تتجاوز ما لا يزال مطلوبا.",
+    "PRICE_TOO_HIGH": "سعرك يتجاوز السعر الأقصى للمشتري.",
+    "CONTRIBUTION_FINAL": "تمت معالجة هذا العرض مسبقا.",
+    "CONTRIBUTION_EXISTS": "لقد قدمت عرضا من قبل.",
+    "INVALID_STATE": "هذا الإجراء لم يعد ممكنا.",
+    "INVALID_DATE": "اختر تاريخا مستقبليا (خلال سنة)."
+  }
+}
