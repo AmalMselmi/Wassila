@@ -119,3 +119,8 @@ Limits: coordination between organizer and helpers happens outside the platform 
 | Reports and ratings | Participants only, reported person must be a participant, ratings only after a completed and confirmed trip, once each | `safety.test.js`, `trips.test.js` |
 
 Limits: no SMS provider is connected, so trusted contacts receive SMS only once one is configured (until then the user shares the location link themselves); SOS does not guarantee any response and depends on the phone's network and permissions; the QR link is an identifier, so anyone with the link can see the request page's login prompt but nothing else; administrators handle SOS alerts, reports and trip cancellations in Part 5.12.
+
+
+## Mobility screens (Phase 5)
+
+The interface only shows actions the API allows (the server enforces every rule). The SOS screen states that it does not alert emergency services and guarantees no response, and reports exactly what was sent, failed, or not sent because SMS is not configured. A position is attached only when the user ticks the box for that alert, and live location sharing only updates while the page stays open and the browser permission is granted. The public location page shows the last position only, refreshes automatically, and stops working when the share is revoked or expires.

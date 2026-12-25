@@ -26,6 +26,13 @@ import BatchesPage from '../features/traceability/BatchesPage.jsx';
 import BatchFormPage from '../features/traceability/BatchFormPage.jsx';
 import BatchPage from '../features/traceability/BatchPage.jsx';
 import HarvestsPage from '../features/harvests/HarvestsPage.jsx';
+import TripsPage from '../features/mobility/TripsPage.jsx';
+import TripFormPage from '../features/mobility/TripFormPage.jsx';
+import TripPage from '../features/mobility/TripPage.jsx';
+import RequestsPage from '../features/mobility/RequestsPage.jsx';
+import RequestPage from '../features/mobility/RequestPage.jsx';
+import SafetyPage from '../features/mobility/SafetyPage.jsx';
+import LocationViewPage from '../features/mobility/LocationViewPage.jsx';
 import HarvestFormPage from '../features/harvests/HarvestFormPage.jsx';
 import HarvestPage from '../features/harvests/HarvestPage.jsx';
 
@@ -41,6 +48,7 @@ export default function AppRoutes() {
         <Route path="market/:id" element={<ProductPage />} />
         <Route path="trace" element={<TracePage />} />
         <Route path="trace/:code" element={<TracePage />} />
+        <Route path="location/:token" element={<LocationViewPage />} />
         <Route path="batches" element={<BatchesPage />} />
         <Route path="batches/new" element={<BatchFormPage />} />
         <Route path="batches/:id" element={<BatchPage />} />
@@ -49,6 +57,15 @@ export default function AppRoutes() {
         <Route path="harvests/new" element={<HarvestFormPage />} />
         <Route path="harvests/:id" element={<HarvestPage />} />
         <Route path="harvests/:id/edit" element={<HarvestFormPage />} />
+        <Route path="trips" element={<TripsPage />} />
+        <Route path="trips/:id" element={<TripPage />} />
+        <Route path="trip-requests" element={<RequestsPage />} />
+        <Route path="trip-requests/:id" element={<RequestPage />} />
+        <Route path="safety" element={<SafetyPage />} />
+        {/* Only transporters publish trips (the server checks this too) */}
+        <Route element={<RequireRole roles={['transporter']} />}>
+          <Route path="trips/new" element={<TripFormPage />} />
+        </Route>
         {/* Only for visitors who are not signed in */}
         <Route element={<PublicOnly />}>
           <Route path="register" element={<RegisterPage />} />

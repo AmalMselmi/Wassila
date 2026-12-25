@@ -523,3 +523,22 @@ progress {
 .timeline p {
   margin: 0.25rem 0 0;
 }
+
+
+/* ---- Mobility and safety ---- */
+.btn-sos {
+  padding: 1rem 1.5rem;
+  background: #b00020;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.btn-sos:hover:not(:disabled) {
+  background: #7f0017;
+}
+
+fieldset {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}

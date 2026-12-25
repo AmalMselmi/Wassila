@@ -10,6 +10,9 @@ const tradeLinks = [
   ['/group-sales', 'nav.groupSales'],
   ['/batches', 'nav.batches'],
   ['/harvests', 'nav.harvests'],
+  ['/trips', 'nav.trips'],
+  ['/trip-requests', 'nav.requests'],
+  ['/safety', 'nav.safety'],
 ];
 
 export default function Layout() {
