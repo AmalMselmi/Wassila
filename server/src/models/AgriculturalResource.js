@@ -76,7 +76,7 @@ agriculturalResourceSchema.index({ status: 1, createdAt: 1 });
 agriculturalResourceSchema.index({ author: 1, createdAt: -1 });
 agriculturalResourceSchema.index(
   { title: 'text', description: 'text' },
-  { default_language: 'none', name: 'resource_text_search' }
+  { default_language: 'none', name: 'resource_text_search', language_override: 'textLanguage' },
 );
 
 export default mongoose.model('AgriculturalResource', agriculturalResourceSchema);

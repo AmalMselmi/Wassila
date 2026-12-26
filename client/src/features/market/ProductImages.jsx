@@ -37,7 +37,7 @@ export default function ProductImages({ productId, initialImages }) {
       return;
     }
     if (file.size > MAX_BYTES) {
-      setError('FILE_TOO_LARGE');
+      setError('IMAGE_TOO_LARGE');
       return;
     }
     run(() => uploadProductImage(productId, file));

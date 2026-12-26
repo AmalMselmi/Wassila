@@ -32,6 +32,8 @@ const envSchema = z.object({
   // ---- Secrets ----
   JWT_ACCESS_SECRET: secret,
   OTP_PEPPER: secret,
+  // 64 hexadecimal characters (32 bytes). Encrypts identity-verification images.
+  FILE_ENCRYPTION_KEY: z.string().regex(/^[a-fA-F0-9]{64}$/, 'must be 64 hexadecimal characters'),
 
   // ---- Tokens ----
   JWT_ISSUER: z.string().min(1).default('wassila-api'),

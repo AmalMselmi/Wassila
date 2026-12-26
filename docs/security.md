@@ -136,3 +136,15 @@ The interface only shows actions the API allows (the server enforces every rule)
 | Reports | One per reporter and item, never your own content, only published content, spam rate limit | `community.test.js` |
 
 Limits: no post photos yet; administrators hide or restore content through the admin module (Part 5.12), not yet through screens; comment editing exists in the API but not in the screens.
+
+
+## Documents and identity verification (Phase 5)
+
+| Area | Control | Tested in |
+|---|---|---|
+| Document upload | Real type from content (PDF, or Word without macros), 10 MB limit, random names in private storage with no public route, display name sanitised, scanning extension point (files are recorded as "not scanned", never claimed clean) | `resources.test.js` |
+| Document download | Authorised download only: approved resources for any signed-in user, others only for the author and administrators; sent as an attachment with a fixed content type and `nosniff` | `resources.test.js` |
+| Moderation | Administrators approve or reject, a reason is mandatory, decisions are final, audited, and the author is notified | `resources.test.js` |
+| Identity images | Real image type, pixel limit, re-encoded without metadata, AES-256-GCM encryption at rest (key from the environment, unique IV per file), viewable only by administrators one at a time with every view audited, deleted on decision, never returned to the user | `verification.test.js` |
+
+Limits: no malware scanner is connected; the Word-document check is a structural check of the package, not a full parse; losing `FILE_ENCRYPTION_KEY` makes pending identity images unreadable (they must be resubmitted); there is no key rotation yet; cooperative sponsorship and manual verification from the prototype are not implemented (administrators decide on submitted images only); administrator screens for the queues arrive in Part 5.12.

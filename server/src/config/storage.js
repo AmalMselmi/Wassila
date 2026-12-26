@@ -9,3 +9,8 @@ export const MAX_INPUT_PIXELS = 20_000_000; // refuses decompression bombs
 
 export const IMAGE_ID_PATTERN = /^[a-f0-9]{32}$/;
 export const IMAGE_FILE_PATTERN = /^[a-f0-9]{32}(\.thumb)?\.webp$/;
+
+
+export const DOCUMENTS_DIR = path.join(STORAGE_ROOT, 'documents');
+export const VERIFICATION_DIR = path.join(STORAGE_ROOT, 'verification');
+export const FILE_ID_PATTERN = /^[a-f0-9]{32}$/;

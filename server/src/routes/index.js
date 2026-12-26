@@ -13,6 +13,8 @@ import tripsRoutes from './trips.routes.js';
 import tripRequestsRoutes from './tripRequests.routes.js';
 import safetyRoutes from './safety.routes.js';
 import communityRoutes from './community.routes.js';
+import resourcesRoutes from './resources.routes.js';
+import verificationRoutes from './verification.routes.js';
 import uploadsRoutes from './uploads.routes.js';
 
 const router = Router();
@@ -31,6 +33,8 @@ router.use('/trips', tripsRoutes);
 router.use('/trip-requests', tripRequestsRoutes);
 router.use('/safety', safetyRoutes);
 router.use('/community', communityRoutes);
+router.use('/resources', resourcesRoutes);
+router.use('/verification', verificationRoutes);
 router.use('/uploads', uploadsRoutes);
 
 export default router;

@@ -14,6 +14,8 @@ const tradeLinks = [
   ['/trip-requests', 'nav.requests'],
   ['/safety', 'nav.safety'],
   ['/community', 'nav.community'],
+  ['/resources', 'nav.resources'],
+  ['/verification', 'nav.verification'],
 ];
 
 export default function Layout() {

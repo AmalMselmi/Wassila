@@ -36,6 +36,10 @@ import LocationViewPage from '../features/mobility/LocationViewPage.jsx';
 import CommunityPage from '../features/community/CommunityPage.jsx';
 import PostFormPage from '../features/community/PostFormPage.jsx';
 import PostPage from '../features/community/PostPage.jsx';
+import ResourcesPage from '../features/resources/ResourcesPage.jsx';
+import ResourceFormPage from '../features/resources/ResourceFormPage.jsx';
+import ResourcePage from '../features/resources/ResourcePage.jsx';
+import VerifyIdentityPage from '../features/resources/VerifyIdentityPage.jsx';
 import HarvestFormPage from '../features/harvests/HarvestFormPage.jsx';
 import HarvestPage from '../features/harvests/HarvestPage.jsx';
 
@@ -69,6 +73,10 @@ export default function AppRoutes() {
         <Route path="community/new" element={<PostFormPage />} />
         <Route path="community/:id" element={<PostPage />} />
         <Route path="community/:id/edit" element={<PostFormPage />} />
+        <Route path="resources" element={<ResourcesPage />} />
+        <Route path="resources/new" element={<ResourceFormPage />} />
+        <Route path="resources/:id" element={<ResourcePage />} />
+        <Route path="verification" element={<VerifyIdentityPage />} />
         {/* Only transporters publish trips (the server checks this too) */}
         <Route element={<RequireRole roles={['transporter']} />}>
           <Route path="trips/new" element={<TripFormPage />} />

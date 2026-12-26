@@ -10,7 +10,7 @@
   },
   "errors": {
     "INVALID_IMAGE": "Ce fichier n’est pas une image JPEG, PNG ou WebP valide.",
-    "FILE_TOO_LARGE": "La photo dépasse 3 Mo.",
+    "IMAGE_TOO_LARGE": "La photo dépasse 3 Mo.",
     "TOO_MANY_IMAGES": "Un produit peut avoir au plus 5 photos.",
     "NO_FILE": "Aucun fichier envoyé.",
     "INVALID_UPLOAD": "L’envoi du fichier a échoué."

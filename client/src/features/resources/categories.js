@@ -1,0 +1,1 @@
+export const RESOURCE_CATEGORIES = ['cultivation', 'irrigation', 'soil-fertilization', 'pests-diseases', 'harvest-post-harvest', 'marketing', 'regulations-support', 'sustainability', 'handicrafts', 'other'];

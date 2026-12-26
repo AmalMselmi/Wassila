@@ -1,0 +1,87 @@
+{
+  "nav": { "resources": "الموارد", "verification": "التوثيق" },
+  "resourceCategories": {
+    "cultivation": "الزراعة",
+    "irrigation": "الري",
+    "soil-fertilization": "التربة والتسميد",
+    "pests-diseases": "الآفات والأمراض",
+    "harvest-post-harvest": "الجني وما بعده",
+    "marketing": "التسويق",
+    "regulations-support": "القوانين والدعم",
+    "sustainability": "الفلاحة المستدامة",
+    "handicrafts": "حرف يدوية",
+    "other": "أخرى"
+  },
+  "languages": { "fr": "الفرنسية", "ar": "العربية", "en": "الإنجليزية" },
+  "resourceStatus": { "pending": "في انتظار المصادقة", "approved": "منشورة", "rejected": "مرفوضة", "archived": "مسحوبة" },
+  "resources": {
+    "title": "الموارد الفلاحية",
+    "intro": "أدلة ووثائق يشاركها المجتمع وتصادق عليها الإدارة.",
+    "library": "المكتبة",
+    "mine": "مواردي",
+    "new": "اقتراح مورد",
+    "searchLabel": "بحث",
+    "category": "الصنف",
+    "language": "اللغة",
+    "all": "الكل",
+    "empty": "لا توجد موارد.",
+    "downloads": "التنزيلات: {{total}}",
+    "form": {
+      "title": "اقتراح مورد",
+      "name": "العنوان",
+      "description": "الوصف (10 أحرف على الأقل)",
+      "category": "الصنف",
+      "choose": "اختر…",
+      "language": "اللغة",
+      "file": "الوثيقة (PDF أو Word ‎.docx، 10 ميغابايت على الأكثر)",
+      "help": "سيظهر موردك بعد مصادقة الإدارة. ترفض وثائق Word التي تحتوي على ماكرو.",
+      "badFile": "اختر وثيقة PDF أو Word (‎.docx) لا تتجاوز 10 ميغابايت.",
+      "submit": "إرسال للمصادقة",
+      "submitting": "جارٍ الإرسال…",
+      "sent": "تم إرسال المورد: سيظهر بعد المصادقة."
+    },
+    "detail": {
+      "download": "تنزيل",
+      "downloading": "جارٍ التنزيل…",
+      "notScanned": "لم يتم فحص هذا الملف بمضاد فيروسات.",
+      "withdraw": "سحب هذا المورد",
+      "confirmWithdraw": "سحب هذا المورد؟ سيتم حذف الملف.",
+      "rejectedBecause": "سبب الرفض: {{reason}}",
+      "noFile": "هذا المورد ليس له ملف.",
+      "by": "بواسطة {{name}}"
+    }
+  },
+  "verification": {
+    "title": "توثيق الهوية",
+    "intro": "توثيق هويتك يطمئن المشترين وبقية الأعضاء. وهو اختياري.",
+    "privacy": "صورك مشفرة على الخادم، ولا تطّلع عليها إلا الإدارة لهذا التحقق، ثم تُحذف بمجرد صدور القرار.",
+    "status": "الحالة",
+    "rejectedBecause": "سبب الرفض: {{reason}}",
+    "method": "الطريقة",
+    "methods": { "selfie_id": "صورة شخصية وبطاقة هوية", "driver_documents": "وثائق السياقة (للناقلين)" },
+    "files": {
+      "selfie": "صورة شخصية (الوجه ظاهر)",
+      "idFront": "بطاقة الهوية (الوجه)",
+      "idBack": "بطاقة الهوية (الظهر، اختياري)",
+      "license": "رخصة السياقة (صورة أو PDF)",
+      "vehicleDocument": "البطاقة الرمادية (صورة أو PDF)"
+    },
+    "badFile": "ملف غير صالح: صورة JPEG أو PNG أو WebP (أو PDF لوثائق السياقة)، 5 ميغابايت على الأكثر.",
+    "submit": "إرسال للتحقق",
+    "submitting": "جارٍ الإرسال…",
+    "pending": "طلبك قيد الدراسة.",
+    "verified": "تم توثيق هويتك.",
+    "retry": "يمكنك إرسال طلب جديد."
+  },
+  "errors": {
+    "INVALID_DOCUMENT": "لا تقبل إلا وثائق PDF وWord (‎.docx) دون ماكرو.",
+    "FILE_TOO_LARGE": "الملف كبير جدا.",
+    "INVALID_UPLOAD": "فشل إرسال الملف.",
+    "INVALID_FILE": "أحد الملفات غير صالح لهذا الحقل.",
+    "INVALID_FILES": "ملف لا يناسب هذه الطريقة.",
+    "MISSING_FILE": "ملف إجباري مفقود.",
+    "REQUEST_PENDING": "لديك طلب قيد الدراسة.",
+    "ALREADY_VERIFIED": "تم توثيق هويتك مسبقا.",
+    "FILE_BLOCKED": "هذا الملف محظور."
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "nav": { "resources": "Ressources", "verification": "Vérification" },
+  "resourceCategories": {
+    "cultivation": "Culture",
+    "irrigation": "Irrigation",
+    "soil-fertilization": "Sol et fertilisation",
+    "pests-diseases": "Ravageurs et maladies",
+    "harvest-post-harvest": "Récolte et après-récolte",
+    "marketing": "Commercialisation",
+    "regulations-support": "Réglementation et aides",
+    "sustainability": "Agriculture durable",
+    "handicrafts": "Artisanat",
+    "other": "Autres"
+  },
+  "languages": { "fr": "Français", "ar": "Arabe", "en": "Anglais" },
+  "resourceStatus": { "pending": "En attente de validation", "approved": "Publiée", "rejected": "Refusée", "archived": "Retirée" },
+  "resources": {
+    "title": "Ressources agricoles",
+    "intro": "Guides et documents partagés par la communauté et validés par l’administration.",
+    "library": "Bibliothèque",
+    "mine": "Mes ressources",
+    "new": "Proposer une ressource",
+    "searchLabel": "Rechercher",
+    "category": "Catégorie",
+    "language": "Langue",
+    "all": "Toutes",
+    "empty": "Aucune ressource.",
+    "downloads": "Téléchargements : {{total}}",
+    "form": {
+      "title": "Proposer une ressource",
+      "name": "Titre",
+      "description": "Description (10 caractères minimum)",
+      "category": "Catégorie",
+      "choose": "Choisir…",
+      "language": "Langue",
+      "file": "Document (PDF ou Word .docx, 10 Mo maximum)",
+      "help": "Votre ressource sera visible après validation par l’administration. Les documents Word contenant des macros sont refusés.",
+      "badFile": "Choisissez un document PDF ou Word (.docx) de 10 Mo au plus.",
+      "submit": "Envoyer pour validation",
+      "submitting": "Envoi…",
+      "sent": "Ressource envoyée : elle sera visible après validation."
+    },
+    "detail": {
+      "download": "Télécharger",
+      "downloading": "Téléchargement…",
+      "notScanned": "Ce fichier n’a pas été analysé par un antivirus.",
+      "withdraw": "Retirer cette ressource",
+      "confirmWithdraw": "Retirer cette ressource ? Le fichier sera supprimé.",
+      "rejectedBecause": "Motif du refus : {{reason}}",
+      "noFile": "Cette ressource n’a pas de fichier.",
+      "by": "Par {{name}}"
+    }
+  },
+  "verification": {
+    "title": "Vérification d’identité",
+    "intro": "Faire vérifier votre identité rassure les acheteurs et les autres membres. Elle est facultative.",
+    "privacy": "Vos images sont chiffrées sur le serveur, vues uniquement par l’administration pour cette vérification, puis supprimées dès la décision.",
+    "status": "Statut",
+    "rejectedBecause": "Motif du refus : {{reason}}",
+    "method": "Méthode",
+    "methods": { "selfie_id": "Selfie et pièce d’identité", "driver_documents": "Documents de conduite (transporteurs)" },
+    "files": {
+      "selfie": "Selfie (visage visible)",
+      "idFront": "Pièce d’identité (recto)",
+      "idBack": "Pièce d’identité (verso, facultatif)",
+      "license": "Permis de conduire (image ou PDF)",
+      "vehicleDocument": "Carte grise (image ou PDF)"
+    },
+    "badFile": "Fichier non valide : image JPEG, PNG ou WebP (ou PDF pour les documents de conduite), 5 Mo au plus.",
+    "submit": "Envoyer pour vérification",
+    "submitting": "Envoi…",
+    "pending": "Votre demande est en cours d’examen.",
+    "verified": "Votre identité est vérifiée.",
+    "retry": "Vous pouvez envoyer une nouvelle demande."
+  },
+  "errors": {
+    "INVALID_DOCUMENT": "Seuls les documents PDF et Word (.docx) sans macros sont acceptés.",
+    "FILE_TOO_LARGE": "Le fichier est trop volumineux.",
+    "INVALID_UPLOAD": "L’envoi du fichier a échoué.",
+    "INVALID_FILE": "Un des fichiers n’est pas valide pour ce champ.",
+    "INVALID_FILES": "Un fichier ne correspond pas à cette méthode.",
+    "MISSING_FILE": "Un fichier obligatoire manque.",
+    "REQUEST_PENDING": "Vous avez déjà une demande en cours d’examen.",
+    "ALREADY_VERIFIED": "Votre identité est déjà vérifiée.",
+    "FILE_BLOCKED": "Ce fichier est bloqué."
+  }
+}
