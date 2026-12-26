@@ -1,6 +1,7 @@
 import { sendSuccess } from '../utils/apiResponse.js';
 import * as tripService from '../services/trip.service.js';
 import * as requestService from '../services/tripRequest.service.js';
+import { notifyRequest, notifyTripCancelled } from '../services/notifyEvents.js';
 
 const respond = (res, trip, status = 200) => sendSuccess(res, { trip }, status);
 const idOf = (req) => req.validated.params.id;
@@ -30,10 +31,13 @@ export async function complete(req, res) {
 }
 
 export async function cancel(req, res) {
-  return respond(res, await tripService.cancelTrip(req.user, idOf(req), req.validated.body, { req }));
+  const trip = await tripService.cancelTrip(req.user, idOf(req), req.validated.body, { req });
+  await notifyTripCancelled(req.user, idOf(req));
+  return respond(res, trip);
 }
 
 export async function createRequest(req, res) {
   const request = await requestService.createRequest(req.user, idOf(req), req.validated.body);
+  await notifyRequest(req.user, request, 'trip_request');
   return sendSuccess(res, { request }, 201);
 }

@@ -15,6 +15,7 @@ import safetyRoutes from './safety.routes.js';
 import communityRoutes from './community.routes.js';
 import resourcesRoutes from './resources.routes.js';
 import verificationRoutes from './verification.routes.js';
+import notificationsRoutes from './notifications.routes.js';
 import uploadsRoutes from './uploads.routes.js';
 
 const router = Router();
@@ -35,6 +36,7 @@ router.use('/safety', safetyRoutes);
 router.use('/community', communityRoutes);
 router.use('/resources', resourcesRoutes);
 router.use('/verification', verificationRoutes);
+router.use('/notifications', notificationsRoutes);
 router.use('/uploads', uploadsRoutes);
 
 export default router;

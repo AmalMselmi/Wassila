@@ -2,6 +2,7 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../hooks/useAuth.js';
 import LanguageSwitcher from './LanguageSwitcher.jsx';
+import NotificationBell from '../../features/notifications/NotificationBell.jsx';
 
 // Links for members and transporters (administrators moderate, they do not trade).
 const tradeLinks = [
@@ -49,6 +50,7 @@ export default function Layout() {
               </NavLink>
             ))}
           {status === 'authenticated' && <NavLink to="/account">{t('nav.account')}</NavLink>}
+          {status === 'authenticated' && <NotificationBell />}
           {user?.role === 'admin' && <NavLink to="/admin">{t('nav.admin')}</NavLink>}
           {status === 'anonymous' && <NavLink to="/login">{t('nav.login')}</NavLink>}
           {status === 'anonymous' && <NavLink to="/register">{t('nav.register')}</NavLink>}

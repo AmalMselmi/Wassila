@@ -40,6 +40,7 @@ import ResourcesPage from '../features/resources/ResourcesPage.jsx';
 import ResourceFormPage from '../features/resources/ResourceFormPage.jsx';
 import ResourcePage from '../features/resources/ResourcePage.jsx';
 import VerifyIdentityPage from '../features/resources/VerifyIdentityPage.jsx';
+import NotificationsPage from '../features/notifications/NotificationsPage.jsx';
 import HarvestFormPage from '../features/harvests/HarvestFormPage.jsx';
 import HarvestPage from '../features/harvests/HarvestPage.jsx';
 
@@ -92,7 +93,7 @@ export default function AppRoutes() {
         {/* Only for signed-in users */}
         <Route element={<RequireAuth />}>
           <Route path="account" element={<AccountPage />} />
-
+          <Route path="notifications" element={<NotificationsPage />} />
           {/* Members and transporters trade (the server checks this too) */}
           <Route element={<RequireRole roles={['member', 'transporter']} />}>
             <Route path="my-products" element={<MyProductsPage />} />

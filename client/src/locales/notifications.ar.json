@@ -1,0 +1,35 @@
+{
+  "nav": { "notifications": "الإشعارات" },
+  "notifications": {
+    "title": "الإشعارات",
+    "empty": "لا توجد إشعارات.",
+    "markAll": "تحديد الكل كمقروء",
+    "open": "فتح",
+    "unread": "غير مقروء",
+    "bell": "الإشعارات ({{count}} غير مقروءة)",
+    "bellNone": "الإشعارات",
+    "unreadOnly": "غير المقروءة فقط",
+    "events": { "offer": "تلقت عرضا جديدا", "accepted": "تم قبول العرض", "rejected": "تم رفض العرض" },
+    "types": {
+      "order_requested": "طلب جديد {{code}}.",
+      "order_updated": "الطلب {{code}}: {{status}}.",
+      "demand_contribution": "البيع الجماعي «{{title}}»: {{event}}.",
+      "harvest_joined": "شخص ينضم إلى عملية جنيك «{{title}}».",
+      "trip_request": "طلب نقل جديد.",
+      "trip_accepted": "تم قبول طلب النقل الخاص بك.",
+      "trip_refused": "تم رفض طلب النقل الخاص بك.",
+      "trip_confirmed": "أكد الطرف الآخر الاستلام.",
+      "trip_cancelled": "تم إلغاء رحلة أو طلب.",
+      "resource_approved": "تم نشر موردك «{{title}}».",
+      "resource_rejected": "تم رفض موردك «{{title}}».",
+      "identity_approved": "تم توثيق هويتك.",
+      "identity_rejected": "تم رفض طلب توثيق هويتك.",
+      "account_verified": "تم توثيق حسابك.",
+      "account_suspended": "تم تعليق حسابك.",
+      "sos_alert": "تنبيه سلامة.",
+      "report_received": "تم استلام بلاغ.",
+      "admin_action": "إجراء من الإدارة يخص حسابك.",
+      "unknown": "إشعار جديد."
+    }
+  }
+}

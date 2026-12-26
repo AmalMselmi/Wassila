@@ -1,0 +1,35 @@
+{
+  "nav": { "notifications": "Notifications" },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "Aucune notification.",
+    "markAll": "Tout marquer comme lu",
+    "open": "Ouvrir",
+    "unread": "Non lue",
+    "bell": "Notifications ({{count}} non lues)",
+    "bellNone": "Notifications",
+    "unreadOnly": "Non lues seulement",
+    "events": { "offer": "a reçu une nouvelle offre", "accepted": "offre acceptée", "rejected": "offre refusée" },
+    "types": {
+      "order_requested": "Nouvelle commande {{code}}.",
+      "order_updated": "Commande {{code}} : {{status}}.",
+      "demand_contribution": "Vente groupée « {{title}} » : {{event}}.",
+      "harvest_joined": "Une personne participe à votre récolte « {{title}} ».",
+      "trip_request": "Nouvelle demande de transport.",
+      "trip_accepted": "Votre demande de transport a été acceptée.",
+      "trip_refused": "Votre demande de transport a été refusée.",
+      "trip_confirmed": "La prise en charge a été confirmée par l’autre personne.",
+      "trip_cancelled": "Un trajet ou une demande a été annulé.",
+      "resource_approved": "Votre ressource « {{title}} » a été publiée.",
+      "resource_rejected": "Votre ressource « {{title}} » a été refusée.",
+      "identity_approved": "Votre identité a été vérifiée.",
+      "identity_rejected": "Votre vérification d’identité a été refusée.",
+      "account_verified": "Votre compte a été vérifié.",
+      "account_suspended": "Votre compte a été suspendu.",
+      "sos_alert": "Alerte de sécurité.",
+      "report_received": "Un signalement a été reçu.",
+      "admin_action": "Une action de l’administration concerne votre compte.",
+      "unknown": "Nouvelle notification."
+    }
+  }
+}

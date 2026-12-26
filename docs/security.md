@@ -148,3 +148,14 @@ Limits: no post photos yet; administrators hide or restore content through the a
 | Identity images | Real image type, pixel limit, re-encoded without metadata, AES-256-GCM encryption at rest (key from the environment, unique IV per file), viewable only by administrators one at a time with every view audited, deleted on decision, never returned to the user | `verification.test.js` |
 
 Limits: no malware scanner is connected; the Word-document check is a structural check of the package, not a full parse; losing `FILE_ENCRYPTION_KEY` makes pending identity images unreadable (they must be resubmitted); there is no key rotation yet; cooperative sponsorship and manual verification from the prototype are not implemented (administrators decide on submitted images only); administrator screens for the queues arrive in Part 5.12.
+
+
+## Notifications (Phase 5)
+
+| Area | Control | Tested in |
+|---|---|---|
+| Privacy | A user lists and marks only their own notifications (404 for another user's id), "read all" never touches other people's | `notifications.test.js` |
+| Content | Only a type and a few short non-sensitive values are stored (sensitive keys are dropped), never phone numbers; the interface builds the message in the reader's language | `notifications.test.js` |
+| Reliability | Creating a notification never fails the action that caused it; the person who acts is not notified of their own action; failed actions notify nobody | `notifications.test.js` |
+
+Limits: the bell polls once a minute (no live push); no SMS or email is sent for notifications; administrators get their own inbox but no notifications yet (admin dashboard, Part 5.12); notifications are deleted automatically after 180 days.

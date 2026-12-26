@@ -1,5 +1,6 @@
 import { sendSuccess } from '../utils/apiResponse.js';
 import * as demandService from '../services/demand.service.js';
+import { notifyOffer, notifyOfferDecision } from '../services/notifyEvents.js';
 
 const respond = (res, demand, status = 200) => sendSuccess(res, { demand }, status);
 
@@ -20,17 +21,23 @@ export async function close(req, res) {
 }
 
 export async function contribute(req, res) {
-  return respond(res, await demandService.contribute(req.user, req.validated.params.id, req.validated.body));
+  const demand = await demandService.contribute(req.user, req.validated.params.id, req.validated.body);
+  await notifyOffer(req.user, demand);
+  return respond(res, demand);
 }
 
 export async function accept(req, res) {
   const { id, contributionId } = req.validated.params;
-  return respond(res, await demandService.acceptContribution(req.user, id, contributionId));
+  const demand = await demandService.acceptContribution(req.user, id, contributionId);
+  await notifyOfferDecision(demand, contributionId, 'accepted');
+  return respond(res, demand);
 }
 
 export async function reject(req, res) {
   const { id, contributionId } = req.validated.params;
-  return respond(res, await demandService.rejectContribution(req.user, id, contributionId));
+  const demand = await demandService.rejectContribution(req.user, id, contributionId);
+  await notifyOfferDecision(demand, contributionId, 'rejected');
+  return respond(res, demand);
 }
 
 export async function withdraw(req, res) {

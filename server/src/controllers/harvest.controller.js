@@ -1,5 +1,6 @@
 import { sendSuccess } from '../utils/apiResponse.js';
 import * as harvestService from '../services/harvest.service.js';
+import { notifyHarvestJoined } from '../services/notifyEvents.js';
 
 const respond = (res, harvest, status = 200) => sendSuccess(res, { harvest }, status);
 const idOf = (req) => req.validated.params.id;
@@ -21,7 +22,9 @@ export async function update(req, res) {
 }
 
 export async function join(req, res) {
-  return respond(res, await harvestService.joinHarvest(req.user, idOf(req)));
+  const harvest = await harvestService.joinHarvest(req.user, idOf(req));
+  await notifyHarvestJoined(req.user, harvest);
+  return respond(res, harvest);
 }
 
 export async function leave(req, res) {
